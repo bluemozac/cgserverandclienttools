@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "datatools-web": "file:..",
     "lucide-react": "^0.469.0",
     "opencc-js": "^1.0.5",
     "react": "^19.0.0",

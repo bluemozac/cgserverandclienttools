@@ -2,8 +2,13 @@
   "name": "datatools-web",
   "version": "3.0.0",
   "private": true,
-  "description": "DaTaTools Web — CGMSV 伺服端資料工具箱網頁版",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "description": "DaTaTools × CG Asset Studio — 魔力寶貝伺服端＋客戶端整合網頁工具箱",
   "scripts": {
+    "install:all": "npm install",
     "dev": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix server run build && npm --prefix client run build",
     "start": "npm --prefix server run start"

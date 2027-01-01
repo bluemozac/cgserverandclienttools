@@ -1,4 +1,5 @@
 node_modules/
+server/studio-backups/
 .npm-cache/
 .env
 npm-debug.log*
