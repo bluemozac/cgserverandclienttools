@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cat-main",
+    "parentId": null,
+    "name": "主線任務",
+    "order": 1,
+    "items": {}
+  },
+  {
+    "id": "cat-side",
+    "parentId": null,
+    "name": "支線任務",
+    "order": 2,
+    "items": {}
+  },
+  {
+    "id": "cat-boss",
+    "parentId": null,
+    "name": "BOSS 與副本",
+    "order": 3,
+    "items": {}
+  },
+  {
+    "id": "cat-equip",
+    "parentId": null,
+    "name": "自訂裝備與道具",
+    "order": 4,
+    "items": {}
+  },
+  {
+    "id": "cat-pet",
+    "parentId": null,
+    "name": "特色寵物",
+    "order": 5,
+    "items": {}
+  }
+]

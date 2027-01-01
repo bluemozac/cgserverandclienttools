@@ -1,0 +1,5969 @@
+{
+  "tables": {
+    "Enemy": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "魔物名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "魔物定义"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "Enemy编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "EnemyBase编号"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "最低初始等级"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "最高初始等级"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "最少出现数量"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "最多出现数量"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "EnemyAI编号"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "战斗后经验"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "战斗后战绩"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "攻击模式"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "可被捕捉"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "[1]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "[2]"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "[3]"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "[4]"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "[5]"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "[6]"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "[7]"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "[8]"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "[9]"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "[10]"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "几率[1]"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "几率[2]"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "几率[3]"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "几率[4]"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "几率[5]"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "几率[6]"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "几率[7]"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "几率[8]"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "几率[9]"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "几率[10]"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "[1]"
+      },
+      {
+        "index": 34,
+        "key": "ID35",
+        "label": "[2]"
+      },
+      {
+        "index": 35,
+        "key": "ID36",
+        "label": "[3]"
+      },
+      {
+        "index": 36,
+        "key": "ID37",
+        "label": "[4]"
+      },
+      {
+        "index": 37,
+        "key": "ID38",
+        "label": "[5]"
+      },
+      {
+        "index": 38,
+        "key": "ID39",
+        "label": "几率[1]"
+      },
+      {
+        "index": 39,
+        "key": "ID40",
+        "label": "几率[2]"
+      },
+      {
+        "index": 40,
+        "key": "ID41",
+        "label": "几率[3]"
+      },
+      {
+        "index": 41,
+        "key": "ID42",
+        "label": "几率[4]"
+      },
+      {
+        "index": 42,
+        "key": "ID43",
+        "label": "几率[5]"
+      },
+      {
+        "index": 43,
+        "key": "ID44",
+        "label": "是否Boss"
+      },
+      {
+        "index": 44,
+        "key": "ID45",
+        "label": "是否双动"
+      },
+      {
+        "index": 45,
+        "key": "ID46",
+        "label": "召唤[1]"
+      },
+      {
+        "index": 46,
+        "key": "ID47",
+        "label": "召唤[2]"
+      },
+      {
+        "index": 47,
+        "key": "ID48",
+        "label": "EnemyTalk编号"
+      }
+    ],
+    "EnemyBase": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "魔物名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "EnemyBase编号"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "BP基础"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "BP浮动范围"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "魔物种族"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "体力"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "力量"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "强度"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "速度"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "魔法"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "捕捉难度"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "图鉴卡等级"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "魅力要求"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "命中"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "闪躲"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "地属性"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "水属性"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "火属性"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "风属性"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "抗中毒"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "抗醉酒"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "抗石化"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "抗混乱"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "抗昏睡"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "抗遗忘"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "图鉴种类"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "未知27"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "必杀"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "反击"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "技能栏数"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "图档编号"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "未知32"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "经验倍率"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "图鉴编号"
+      },
+      {
+        "index": 34,
+        "key": "ID35",
+        "label": "未知35"
+      },
+      {
+        "index": 35,
+        "key": "ID36",
+        "label": "可否捕捉"
+      },
+      {
+        "index": 36,
+        "key": "ID37",
+        "label": "初始技能[1]"
+      },
+      {
+        "index": 37,
+        "key": "ID38",
+        "label": "初始技能[2]"
+      },
+      {
+        "index": 38,
+        "key": "ID39",
+        "label": "初始技能[3]"
+      },
+      {
+        "index": 39,
+        "key": "ID40",
+        "label": "初始技能[4]"
+      },
+      {
+        "index": 40,
+        "key": "ID41",
+        "label": "初始技能[5]"
+      },
+      {
+        "index": 41,
+        "key": "ID42",
+        "label": "初始技能[6]"
+      },
+      {
+        "index": 42,
+        "key": "ID43",
+        "label": "初始技能[7]"
+      },
+      {
+        "index": 43,
+        "key": "ID44",
+        "label": "初始技能[8]"
+      },
+      {
+        "index": 44,
+        "key": "ID45",
+        "label": "初始技能[9]"
+      },
+      {
+        "index": 45,
+        "key": "ID46",
+        "label": "初始技能[10]"
+      }
+    ],
+    "EnemyAI": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "编号"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "条件[1]"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "条件[2]"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "条件[3]"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "条件[4]"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "条件[5]"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "条件[6]"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "条件[7]"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "条件[8]"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "条件[9]"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "条件[10]"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "对象[1]"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "对象[2]"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "对象[3]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "对象[4]"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "对象[5]"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "对象[6]"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "对象[7]"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "对象[8]"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "对象[9]"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "对象[10]"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "Tech编号[1]"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "Tech编号[2]"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "Tech编号[3]"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "Tech编号[4]"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "Tech编号[5]"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "Tech编号[6]"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "Tech编号[7]"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "Tech编号[8]"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "Tech编号[9]"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "Tech编号[10]"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "几率[1]"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "几率[2]"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "几率[3]"
+      },
+      {
+        "index": 34,
+        "key": "ID35",
+        "label": "几率[4]"
+      },
+      {
+        "index": 35,
+        "key": "ID36",
+        "label": "几率[5]"
+      },
+      {
+        "index": 36,
+        "key": "ID37",
+        "label": "几率[6]"
+      },
+      {
+        "index": 37,
+        "key": "ID38",
+        "label": "几率[7]"
+      },
+      {
+        "index": 38,
+        "key": "ID39",
+        "label": "几率[8]"
+      },
+      {
+        "index": 39,
+        "key": "ID40",
+        "label": "几率[9]"
+      },
+      {
+        "index": 40,
+        "key": "ID41",
+        "label": "几率[10]"
+      }
+    ],
+    "EnemyTalk": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "编号"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "条件[1]"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "条件[2]"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "条件[3]"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "条件[4]"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "条件[5]"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "几率[1]"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "几率[2]"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "几率[3]"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "几率[4]"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "几率[5]"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "Msg编号[1]"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "Msg编号[2]"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "Msg编号[3]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "Msg编号[4]"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "Msg编号[5]"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "大小[1]"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "大小[2]"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "大小[3]"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "大小[4]"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "大小[5]"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "颜色[1]"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "颜色[2]"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "颜色[3]"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "颜色[4]"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "颜色[5]"
+      }
+    ],
+    "Group": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "队形"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "遇敌道具"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "不遇敌道具"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "Enemy编号[1]"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "Enemy编号[2]"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "Enemy编号[3]"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "Enemy编号[4]"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "Enemy编号[5]"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "Enemy编号[6]"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "Enemy编号[7]"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "Enemy编号[8]"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "Enemy编号[9]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "Enemy编号[10]"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "出现率[1]"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "出现率[2]"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "出现率[3]"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "出现率[4]"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "出现率[5]"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "出现率[6]"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "出现率[7]"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "出现率[8]"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "出现率[9]"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "出现率[10]"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "出现率[1]"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "出现率[2]"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "出现率[3]"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "出现率[4]"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "出现率[5]"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "出现率[6]"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "出现率[7]"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "出现率[8]"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "出现率[9]"
+      },
+      {
+        "index": 34,
+        "key": "ID35",
+        "label": "出现率[10]"
+      }
+    ],
+    "Encount": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "编号"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "未知"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "地图类型"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "地图编号"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "起始东坐标"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "起始南坐标"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "结束东坐标"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "结束南坐标"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "遇敌率低"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "遇敌率高"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "最高怪物数量"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "遇敌优先级"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "连战编号"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "出现连战几率"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "Group编号[1]"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "Group编号[2]"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "Group编号[3]"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "Group编号[4]"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "Group编号[5]"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "Group编号[6]"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "Group编号[7]"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "Group编号[8]"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "Group编号[9]"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "Group编号[10]"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "出现率[1]"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "出现率[2]"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "出现率[3]"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "出现率[4]"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "出现率[5]"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "出现率[6]"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "出现率[7]"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "出现率[8]"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "出现率[9]"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "出现率[10]"
+      }
+    ],
+    "ItemSet": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "未鉴定名"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "道具名称"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "使用效果"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "道具定义"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "[5]"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "道具功能"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "[7]"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "[8]"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "[9]"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "[10]"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "[11]"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "编号"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "外观图档"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "基础价格"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "道具种类"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "[16]"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "双手装备"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "可被双击"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "可战斗使用"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "战斗使用对象"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "最小采集数"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "最大采集数"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "最高堆叠数"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "道具等级"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "[25]"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "耐久"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "最高耐久"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "攻击次数"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "最高攻击次数"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "[30]"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "百分比装备能力"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "攻击"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "最高攻击"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "防御"
+      },
+      {
+        "index": 34,
+        "key": "ID35",
+        "label": "最高防御"
+      },
+      {
+        "index": 35,
+        "key": "ID36",
+        "label": "敏捷"
+      },
+      {
+        "index": 36,
+        "key": "ID37",
+        "label": "最高敏捷"
+      },
+      {
+        "index": 37,
+        "key": "ID38",
+        "label": "精神"
+      },
+      {
+        "index": 38,
+        "key": "ID39",
+        "label": "最高精神"
+      },
+      {
+        "index": 39,
+        "key": "ID40",
+        "label": "回复"
+      },
+      {
+        "index": 40,
+        "key": "ID41",
+        "label": "最高回复"
+      },
+      {
+        "index": 41,
+        "key": "ID42",
+        "label": "必杀修正"
+      },
+      {
+        "index": 42,
+        "key": "ID43",
+        "label": "最高必杀修正"
+      },
+      {
+        "index": 43,
+        "key": "ID44",
+        "label": "反击修正"
+      },
+      {
+        "index": 44,
+        "key": "ID45",
+        "label": "最高反击修正"
+      },
+      {
+        "index": 45,
+        "key": "ID46",
+        "label": "命中修正"
+      },
+      {
+        "index": 46,
+        "key": "ID47",
+        "label": "最高命中修正"
+      },
+      {
+        "index": 47,
+        "key": "ID48",
+        "label": "闪躲修正"
+      },
+      {
+        "index": 48,
+        "key": "ID49",
+        "label": "最高闪躲修正"
+      },
+      {
+        "index": 49,
+        "key": "ID50",
+        "label": "生命"
+      },
+      {
+        "index": 50,
+        "key": "ID51",
+        "label": "最高生命"
+      },
+      {
+        "index": 51,
+        "key": "ID52",
+        "label": "魔力"
+      },
+      {
+        "index": 52,
+        "key": "ID53",
+        "label": "最高魔力"
+      },
+      {
+        "index": 53,
+        "key": "ID54",
+        "label": "幸运"
+      },
+      {
+        "index": 54,
+        "key": "ID55",
+        "label": "最高幸运"
+      },
+      {
+        "index": 55,
+        "key": "ID56",
+        "label": "[56]"
+      },
+      {
+        "index": 56,
+        "key": "ID57",
+        "label": "[57]"
+      },
+      {
+        "index": 57,
+        "key": "ID58",
+        "label": "魅力"
+      },
+      {
+        "index": 58,
+        "key": "ID59",
+        "label": "最高魅力"
+      },
+      {
+        "index": 59,
+        "key": "ID60",
+        "label": "水晶属性"
+      },
+      {
+        "index": 60,
+        "key": "ID61",
+        "label": "第二水晶属性"
+      },
+      {
+        "index": 61,
+        "key": "ID62",
+        "label": "属性值"
+      },
+      {
+        "index": 62,
+        "key": "ID63",
+        "label": "第二属性值"
+      },
+      {
+        "index": 63,
+        "key": "ID64",
+        "label": "耐力"
+      },
+      {
+        "index": 64,
+        "key": "ID65",
+        "label": "最高耐力"
+      },
+      {
+        "index": 65,
+        "key": "ID66",
+        "label": "灵巧"
+      },
+      {
+        "index": 66,
+        "key": "ID67",
+        "label": "最高灵巧"
+      },
+      {
+        "index": 67,
+        "key": "ID68",
+        "label": "智力"
+      },
+      {
+        "index": 68,
+        "key": "ID69",
+        "label": "最高智力"
+      },
+      {
+        "index": 69,
+        "key": "ID70",
+        "label": "抗中毒"
+      },
+      {
+        "index": 70,
+        "key": "ID71",
+        "label": "抗中毒"
+      },
+      {
+        "index": 71,
+        "key": "ID72",
+        "label": "抗昏睡"
+      },
+      {
+        "index": 72,
+        "key": "ID73",
+        "label": "抗昏睡"
+      },
+      {
+        "index": 73,
+        "key": "ID74",
+        "label": "抗石化"
+      },
+      {
+        "index": 74,
+        "key": "ID75",
+        "label": "抗石化"
+      },
+      {
+        "index": 75,
+        "key": "ID76",
+        "label": "抗醉酒"
+      },
+      {
+        "index": 76,
+        "key": "ID77",
+        "label": "抗醉酒"
+      },
+      {
+        "index": 77,
+        "key": "ID78",
+        "label": "抗混乱"
+      },
+      {
+        "index": 78,
+        "key": "ID79",
+        "label": "抗混乱"
+      },
+      {
+        "index": 79,
+        "key": "ID80",
+        "label": "抗遗忘"
+      },
+      {
+        "index": 80,
+        "key": "ID81",
+        "label": "抗遗忘"
+      },
+      {
+        "index": 81,
+        "key": "ID82",
+        "label": "特殊功能"
+      },
+      {
+        "index": 82,
+        "key": "ID83",
+        "label": "功能参数[1]"
+      },
+      {
+        "index": 83,
+        "key": "ID84",
+        "label": "功能参数[2]"
+      },
+      {
+        "index": 84,
+        "key": "ID85",
+        "label": "宝石编号[武]"
+      },
+      {
+        "index": 85,
+        "key": "ID86",
+        "label": "宝石编号[防]"
+      },
+      {
+        "index": 86,
+        "key": "ID87",
+        "label": "[87]"
+      },
+      {
+        "index": 87,
+        "key": "ID88",
+        "label": "[88]"
+      },
+      {
+        "index": 88,
+        "key": "ID89",
+        "label": "登出消失"
+      },
+      {
+        "index": 89,
+        "key": "ID90",
+        "label": "丢地消失"
+      },
+      {
+        "index": 90,
+        "key": "ID91",
+        "label": "可以宠邮"
+      },
+      {
+        "index": 91,
+        "key": "ID92",
+        "label": "抗魔"
+      },
+      {
+        "index": 92,
+        "key": "ID93",
+        "label": "最高抗魔"
+      },
+      {
+        "index": 93,
+        "key": "ID94",
+        "label": "可生产合成"
+      },
+      {
+        "index": 94,
+        "key": "ID95",
+        "label": "物品说明Msg"
+      },
+      {
+        "index": 95,
+        "key": "ID96",
+        "label": "右键说明Msg"
+      },
+      {
+        "index": 96,
+        "key": "ID97",
+        "label": "被鉴定率"
+      },
+      {
+        "index": 97,
+        "key": "ID98",
+        "label": "黑白宝箱可得"
+      },
+      {
+        "index": 98,
+        "key": "ID99",
+        "label": "普通宝箱可得"
+      },
+      {
+        "index": 99,
+        "key": "ID100",
+        "label": "魔攻"
+      },
+      {
+        "index": 100,
+        "key": "ID101",
+        "label": "最高魔攻"
+      },
+      {
+        "index": 101,
+        "key": "ID102",
+        "label": "最小出售数"
+      }
+    ],
+    "ItemRecipe": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "配方名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "编号"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "合成的ItemSet编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "所需Skill编号"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "技能耗魔"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "所需ItemSet编号[1]"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "所需ItemSet编号[2]"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "所需ItemSet编号[3]"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "所需ItemSet编号[4]"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "所需ItemSet编号[5]"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "所需数量[1]"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "所需数量[2]"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "所需数量[3]"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "所需数量[4]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "所需数量[5]"
+      }
+    ],
+    "ItemMaterial": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "编号"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "类型"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "耐久"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "最大耐久"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "类型"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "攻击"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "最大攻击"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "类型"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "防御"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "最大防御"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "类型"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "敏捷"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "最大敏捷"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "类型"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "精神"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "最大精神"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "类型"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "回复"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "最大回复"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "类型"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "必杀"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "最大必杀"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "类型"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "反击"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "最大反击"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "类型"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "命中"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "最大命中"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "类型"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "闪躲"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "最大闪躲"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "类型"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "生命"
+      },
+      {
+        "index": 34,
+        "key": "ID35",
+        "label": "最大生命"
+      },
+      {
+        "index": 35,
+        "key": "ID36",
+        "label": "类型"
+      },
+      {
+        "index": 36,
+        "key": "ID37",
+        "label": "魔力"
+      },
+      {
+        "index": 37,
+        "key": "ID38",
+        "label": "最大魔力"
+      },
+      {
+        "index": 38,
+        "key": "ID39",
+        "label": "类型"
+      },
+      {
+        "index": 39,
+        "key": "ID40",
+        "label": "运气"
+      },
+      {
+        "index": 40,
+        "key": "ID41",
+        "label": "最大运气"
+      },
+      {
+        "index": 41,
+        "key": "ID42",
+        "label": "类型"
+      },
+      {
+        "index": 42,
+        "key": "ID43",
+        "label": "抗魔"
+      },
+      {
+        "index": 43,
+        "key": "ID44",
+        "label": "最大抗魔"
+      },
+      {
+        "index": 44,
+        "key": "ID45",
+        "label": "类型"
+      },
+      {
+        "index": 45,
+        "key": "ID46",
+        "label": "魅力"
+      },
+      {
+        "index": 46,
+        "key": "ID47",
+        "label": "魅力"
+      },
+      {
+        "index": 47,
+        "key": "ID48",
+        "label": "类型"
+      },
+      {
+        "index": 48,
+        "key": "ID49",
+        "label": "抗中毒"
+      },
+      {
+        "index": 49,
+        "key": "ID50",
+        "label": "最大抗中毒"
+      },
+      {
+        "index": 50,
+        "key": "ID51",
+        "label": "类型"
+      },
+      {
+        "index": 51,
+        "key": "ID52",
+        "label": "抗昏睡"
+      },
+      {
+        "index": 52,
+        "key": "ID53",
+        "label": "最大抗昏睡"
+      },
+      {
+        "index": 53,
+        "key": "ID54",
+        "label": "类型"
+      },
+      {
+        "index": 54,
+        "key": "ID55",
+        "label": "抗石化"
+      },
+      {
+        "index": 55,
+        "key": "ID56",
+        "label": "最大抗石化"
+      },
+      {
+        "index": 56,
+        "key": "ID57",
+        "label": "类型"
+      },
+      {
+        "index": 57,
+        "key": "ID58",
+        "label": "抗醉酒"
+      },
+      {
+        "index": 58,
+        "key": "ID59",
+        "label": "最大抗醉酒"
+      },
+      {
+        "index": 59,
+        "key": "ID60",
+        "label": "类型"
+      },
+      {
+        "index": 60,
+        "key": "ID61",
+        "label": "抗混乱"
+      },
+      {
+        "index": 61,
+        "key": "ID62",
+        "label": "最大抗混乱"
+      },
+      {
+        "index": 62,
+        "key": "ID63",
+        "label": "类型"
+      },
+      {
+        "index": 63,
+        "key": "ID64",
+        "label": "抗遗忘"
+      },
+      {
+        "index": 64,
+        "key": "ID65",
+        "label": "最大抗遗忘"
+      },
+      {
+        "index": 65,
+        "key": "ID66",
+        "label": "类型"
+      },
+      {
+        "index": 66,
+        "key": "ID67",
+        "label": "耐力"
+      },
+      {
+        "index": 67,
+        "key": "ID68",
+        "label": "最大耐力"
+      },
+      {
+        "index": 68,
+        "key": "ID69",
+        "label": "类型"
+      },
+      {
+        "index": 69,
+        "key": "ID70",
+        "label": "灵巧"
+      },
+      {
+        "index": 70,
+        "key": "ID71",
+        "label": "最大灵巧"
+      },
+      {
+        "index": 71,
+        "key": "ID72",
+        "label": "类型"
+      },
+      {
+        "index": 72,
+        "key": "ID73",
+        "label": "智力"
+      },
+      {
+        "index": 73,
+        "key": "ID74",
+        "label": "最大智力"
+      }
+    ],
+    "Jobs": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "未知2"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "职业类型"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "晋级所需价格"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "晋级所需声望"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "晋级所需技能[1]"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "晋级所需技能[2]"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "晋级所需技能[3]"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "晋级所需技能[4]"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "晋级所需技能[5]"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "剑"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "斧"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "枪"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "杖"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "弓"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "小刀"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "回力"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "盾牌"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "头盔"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "帽子"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "铠甲"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "衣服"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "袍子"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "靴子"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "鞋子"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "手环"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "乐器"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "项链"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "戒指"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "头带"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "耳环"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "护身符"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "水晶"
+      },
+      {
+        "index": 34,
+        "key": "ID35",
+        "label": "所需等级[1]"
+      },
+      {
+        "index": 35,
+        "key": "ID36",
+        "label": "所需等级[2]"
+      },
+      {
+        "index": 36,
+        "key": "ID37",
+        "label": "所需等级[3]"
+      },
+      {
+        "index": 37,
+        "key": "ID38",
+        "label": "所需等级[4]"
+      },
+      {
+        "index": 38,
+        "key": "ID39",
+        "label": "所需等级[5]"
+      }
+    ],
+    "JobsAncestry": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "编号"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "见习编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "一转编号"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "二转编号"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "三转编号"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "四转编号"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "五转编号"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "六转编号"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "未知10"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "未知11"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "未知12"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "未知13"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "未知14"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "未知15"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "未知16"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "未知17"
+      }
+    ],
+    "Skill": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "编号"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "Msg编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "技能类型"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "默认最高等级"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "灵耐智提升等级"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "学习价格"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "价格比率"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "武器限制"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "经验表"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "所需技能栏数"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "未知12"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "未知13"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "灵巧提升值"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "耐力提升值"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "智力提升值"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "未知17"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "得意技职业ID"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "使用时经验"
+      }
+    ],
+    "Tech": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "定义"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "参数"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "编号"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "Msg编号"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "Skill编号"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "使用等级"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "技能类型"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "使用对象"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "学习价格"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "未知11"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "使用耗魔"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "未知13"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "生产编号[1]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "生产编号[2]"
+      }
+    ],
+    "SkillLv": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "编号"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "Skill编号"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "JobsAncestry编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "技能级别上限"
+      }
+    ],
+    "SkillExp": [],
+    "TechArea": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "编号"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "Skill编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "未知4"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "未知5"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "地图类型"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "地图编号"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "起点Xpos"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "起点Ypos"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "终点Xpos"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "终点Ypos"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "未知12"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "Miss率"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "采集物编号[1]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "采集物编号[2]"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "采集物编号[3]"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "采集物编号[4]"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "采集物编号[5]"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "采集物编号[6]"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "采集物编号[7]"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "采集物编号[8]"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "采集物编号[9]"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "采集物编号[10]"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "比例[1]"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "比例[2]"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "比例[3]"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "比例[4]"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "比例[5]"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "比例[6]"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "比例[7]"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "比例[8]"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "比例[9]"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "比例[10]"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "必备物品"
+      }
+    ],
+    "Npc": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "功能定义"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "名称"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "未知3"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "编号"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "未知5"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "未知6"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "未知7"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "地图类型"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "地图编号"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "起点东[1]"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "起点南[1]"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "起点东[2]"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "起点南[2]"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "终点东[1]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "终点南[1]"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "终点东[2]"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "终点南[2]"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "未知18"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "未知19"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "Npc朝向"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "图档编号"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "未知22"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "未知23"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "出现时间"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "功能参数"
+      }
+    ],
+    "Msg": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "编号"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "内容"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "分类编号"
+      }
+    ],
+    "ToBossNpc": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "编号"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "Npc图档编号"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "交换需要道具编号"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "无交换道具对话"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "确认交换对话"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "交换完成对话"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "交换的道具编号"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "可被随机生成"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "Npc名称"
+      }
+    ],
+    "TitleName": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "编号"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "称号"
+      }
+    ],
+    "TitleConfig": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "称号条件"
+      }
+    ],
+    "DungeonConf": [
+      {
+        "index": 0,
+        "key": "ID1",
+        "label": "迷宫名称"
+      },
+      {
+        "index": 1,
+        "key": "ID2",
+        "label": "层数前缀"
+      },
+      {
+        "index": 2,
+        "key": "ID3",
+        "label": "层数后缀"
+      },
+      {
+        "index": 3,
+        "key": "ID4",
+        "label": "迷宫编号"
+      },
+      {
+        "index": 4,
+        "key": "ID5",
+        "label": "未知5"
+      },
+      {
+        "index": 5,
+        "key": "ID6",
+        "label": "指定生成时间"
+      },
+      {
+        "index": 6,
+        "key": "ID7",
+        "label": "未知7"
+      },
+      {
+        "index": 7,
+        "key": "ID8",
+        "label": "刷新时间(秒)"
+      },
+      {
+        "index": 8,
+        "key": "ID9",
+        "label": "地图类型"
+      },
+      {
+        "index": 9,
+        "key": "ID10",
+        "label": "入口地图编号"
+      },
+      {
+        "index": 10,
+        "key": "ID11",
+        "label": "入口东坐标[1]"
+      },
+      {
+        "index": 11,
+        "key": "ID12",
+        "label": "入口南坐标[1]"
+      },
+      {
+        "index": 12,
+        "key": "ID13",
+        "label": "入口东坐标[2]"
+      },
+      {
+        "index": 13,
+        "key": "ID14",
+        "label": "入口南坐标[2]"
+      },
+      {
+        "index": 14,
+        "key": "ID15",
+        "label": "地图类型"
+      },
+      {
+        "index": 15,
+        "key": "ID16",
+        "label": "出口地图编号"
+      },
+      {
+        "index": 16,
+        "key": "ID17",
+        "label": "出口东坐标[1]"
+      },
+      {
+        "index": 17,
+        "key": "ID18",
+        "label": "出口南坐标[1]"
+      },
+      {
+        "index": 18,
+        "key": "ID19",
+        "label": "出口东坐标[2]"
+      },
+      {
+        "index": 19,
+        "key": "ID20",
+        "label": "出口南坐标[2]"
+      },
+      {
+        "index": 20,
+        "key": "ID21",
+        "label": "未知21"
+      },
+      {
+        "index": 21,
+        "key": "ID22",
+        "label": "对调上下楼梯"
+      },
+      {
+        "index": 22,
+        "key": "ID23",
+        "label": "地面图档"
+      },
+      {
+        "index": 23,
+        "key": "ID24",
+        "label": "未知24"
+      },
+      {
+        "index": 24,
+        "key": "ID25",
+        "label": "未知25"
+      },
+      {
+        "index": 25,
+        "key": "ID26",
+        "label": "墙壁图档[1]"
+      },
+      {
+        "index": 26,
+        "key": "ID27",
+        "label": "墙壁图档[2]"
+      },
+      {
+        "index": 27,
+        "key": "ID28",
+        "label": "墙壁图档[3]"
+      },
+      {
+        "index": 28,
+        "key": "ID29",
+        "label": "墙壁图档[4]"
+      },
+      {
+        "index": 29,
+        "key": "ID30",
+        "label": "拐角图档"
+      },
+      {
+        "index": 30,
+        "key": "ID31",
+        "label": "入口外部图档"
+      },
+      {
+        "index": 31,
+        "key": "ID32",
+        "label": "入口内部图档"
+      },
+      {
+        "index": 32,
+        "key": "ID33",
+        "label": "出口外部图档"
+      },
+      {
+        "index": 33,
+        "key": "ID34",
+        "label": "出口内部图档"
+      },
+      {
+        "index": 34,
+        "key": "ID35",
+        "label": "向后一层图档"
+      },
+      {
+        "index": 35,
+        "key": "ID36",
+        "label": "向前一层图档"
+      },
+      {
+        "index": 36,
+        "key": "ID37",
+        "label": "未知37"
+      },
+      {
+        "index": 37,
+        "key": "ID38",
+        "label": "未知38"
+      },
+      {
+        "index": 38,
+        "key": "ID39",
+        "label": "显示层数"
+      },
+      {
+        "index": 39,
+        "key": "ID40",
+        "label": "最小层数"
+      },
+      {
+        "index": 40,
+        "key": "ID41",
+        "label": "最大层数"
+      },
+      {
+        "index": 41,
+        "key": "ID42",
+        "label": "东西最小格数"
+      },
+      {
+        "index": 42,
+        "key": "ID43",
+        "label": "东西最大格数"
+      },
+      {
+        "index": 43,
+        "key": "ID44",
+        "label": "南北最小格数"
+      },
+      {
+        "index": 44,
+        "key": "ID45",
+        "label": "南北最大格数"
+      },
+      {
+        "index": 45,
+        "key": "ID46",
+        "label": "东西最小间隔"
+      },
+      {
+        "index": 46,
+        "key": "ID47",
+        "label": "东西最大间隔"
+      },
+      {
+        "index": 47,
+        "key": "ID48",
+        "label": "西南最小间隔"
+      },
+      {
+        "index": 48,
+        "key": "ID49",
+        "label": "西南最大间隔"
+      },
+      {
+        "index": 49,
+        "key": "ID50",
+        "label": "Encount编号"
+      },
+      {
+        "index": 50,
+        "key": "ID51",
+        "label": "怪物等级最低"
+      },
+      {
+        "index": 51,
+        "key": "ID52",
+        "label": "怪物最高等级"
+      },
+      {
+        "index": 52,
+        "key": "ID53",
+        "label": "遇敌率最低"
+      },
+      {
+        "index": 53,
+        "key": "ID54",
+        "label": "遇敌率最高"
+      },
+      {
+        "index": 54,
+        "key": "ID55",
+        "label": "宝箱数量"
+      },
+      {
+        "index": 55,
+        "key": "ID56",
+        "label": "迷宫背景音"
+      },
+      {
+        "index": 56,
+        "key": "ID57",
+        "label": "迷宫类型"
+      },
+      {
+        "index": 57,
+        "key": "ID58",
+        "label": "图档[1]"
+      },
+      {
+        "index": 58,
+        "key": "ID59",
+        "label": "几率[1]"
+      },
+      {
+        "index": 59,
+        "key": "ID60",
+        "label": "数量[1]"
+      },
+      {
+        "index": 60,
+        "key": "ID61",
+        "label": "几率[1]"
+      },
+      {
+        "index": 61,
+        "key": "ID62",
+        "label": "图档[2]"
+      },
+      {
+        "index": 62,
+        "key": "ID63",
+        "label": "几率[2]"
+      },
+      {
+        "index": 63,
+        "key": "ID64",
+        "label": "数量[2]"
+      },
+      {
+        "index": 64,
+        "key": "ID65",
+        "label": "几率[2]"
+      },
+      {
+        "index": 65,
+        "key": "ID66",
+        "label": "图档[3]"
+      },
+      {
+        "index": 66,
+        "key": "ID67",
+        "label": "几率[3]"
+      },
+      {
+        "index": 67,
+        "key": "ID68",
+        "label": "数量[3]"
+      },
+      {
+        "index": 68,
+        "key": "ID69",
+        "label": "几率[3]"
+      },
+      {
+        "index": 69,
+        "key": "ID70",
+        "label": "编号[4]"
+      },
+      {
+        "index": 70,
+        "key": "ID71",
+        "label": "几率[4]"
+      },
+      {
+        "index": 71,
+        "key": "ID72",
+        "label": "数量[4]"
+      },
+      {
+        "index": 72,
+        "key": "ID73",
+        "label": "几率[4]"
+      },
+      {
+        "index": 73,
+        "key": "ID74",
+        "label": "图档[5]"
+      },
+      {
+        "index": 74,
+        "key": "ID75",
+        "label": "几率[5]"
+      },
+      {
+        "index": 75,
+        "key": "ID76",
+        "label": "数量[5]"
+      },
+      {
+        "index": 76,
+        "key": "ID77",
+        "label": "几率[5]"
+      },
+      {
+        "index": 77,
+        "key": "ID78",
+        "label": "图档[6]"
+      },
+      {
+        "index": 78,
+        "key": "ID79",
+        "label": "几率[6]"
+      },
+      {
+        "index": 79,
+        "key": "ID80",
+        "label": "数量[6]"
+      },
+      {
+        "index": 80,
+        "key": "ID81",
+        "label": "几率[6]"
+      },
+      {
+        "index": 81,
+        "key": "ID82",
+        "label": "图档[7]"
+      },
+      {
+        "index": 82,
+        "key": "ID83",
+        "label": "几率[7]"
+      },
+      {
+        "index": 83,
+        "key": "ID84",
+        "label": "数量[7]"
+      },
+      {
+        "index": 84,
+        "key": "ID85",
+        "label": "几率[7]"
+      },
+      {
+        "index": 85,
+        "key": "ID86",
+        "label": "图档[8]"
+      },
+      {
+        "index": 86,
+        "key": "ID87",
+        "label": "几率[8]"
+      },
+      {
+        "index": 87,
+        "key": "ID88",
+        "label": "数量[8]"
+      },
+      {
+        "index": 88,
+        "key": "ID89",
+        "label": "几率[8]"
+      },
+      {
+        "index": 89,
+        "key": "ID90",
+        "label": "图档[9]"
+      },
+      {
+        "index": 90,
+        "key": "ID91",
+        "label": "几率[9]"
+      },
+      {
+        "index": 91,
+        "key": "ID92",
+        "label": "数量[9]"
+      },
+      {
+        "index": 92,
+        "key": "ID93",
+        "label": "几率[9]"
+      },
+      {
+        "index": 93,
+        "key": "ID94",
+        "label": "图档[10]"
+      },
+      {
+        "index": 94,
+        "key": "ID95",
+        "label": "几率[10]"
+      },
+      {
+        "index": 95,
+        "key": "ID96",
+        "label": "数量[10]"
+      },
+      {
+        "index": 96,
+        "key": "ID97",
+        "label": "几率[10]"
+      },
+      {
+        "index": 97,
+        "key": "ID98",
+        "label": "Boss的Npc编号"
+      },
+      {
+        "index": 98,
+        "key": "ID99",
+        "label": "开放的地图类型"
+      },
+      {
+        "index": 99,
+        "key": "ID100",
+        "label": "胜利地图Npc编号"
+      },
+      {
+        "index": 100,
+        "key": "ID101",
+        "label": "ToBossNpc编号"
+      },
+      {
+        "index": 101,
+        "key": "ID102",
+        "label": "编号[1]"
+      },
+      {
+        "index": 102,
+        "key": "ID103",
+        "label": "几率[1]"
+      },
+      {
+        "index": 103,
+        "key": "ID104",
+        "label": "编号[2]"
+      },
+      {
+        "index": 104,
+        "key": "ID105",
+        "label": "几率[2]"
+      },
+      {
+        "index": 105,
+        "key": "ID106",
+        "label": "编号[3]"
+      },
+      {
+        "index": 106,
+        "key": "ID107",
+        "label": "几率[3]"
+      },
+      {
+        "index": 107,
+        "key": "ID108",
+        "label": "编号[4]"
+      },
+      {
+        "index": 108,
+        "key": "ID109",
+        "label": "几率[4]"
+      },
+      {
+        "index": 109,
+        "key": "ID110",
+        "label": "编号[5]"
+      },
+      {
+        "index": 110,
+        "key": "ID111",
+        "label": "几率[5]"
+      },
+      {
+        "index": 111,
+        "key": "ID112",
+        "label": "编号[6]"
+      },
+      {
+        "index": 112,
+        "key": "ID113",
+        "label": "几率[6]"
+      },
+      {
+        "index": 113,
+        "key": "ID114",
+        "label": "编号[7]"
+      },
+      {
+        "index": 114,
+        "key": "ID115",
+        "label": "几率[7]"
+      },
+      {
+        "index": 115,
+        "key": "ID116",
+        "label": "编号[8]"
+      },
+      {
+        "index": 116,
+        "key": "ID117",
+        "label": "几率[8]"
+      },
+      {
+        "index": 117,
+        "key": "ID118",
+        "label": "出口背景音"
+      },
+      {
+        "index": 118,
+        "key": "ID119",
+        "label": "迷宫调色板"
+      }
+    ]
+  },
+  "techConf": {
+    "技能参数": {
+      "参数命令": "A1|A2|AA|AC|AM|AN|AR|AS|AV|CH|CM|CN|CO|CR|D1|D2|DD|DR|FR|HR|MR|N1|N2|N3|N4|O1|O2|P1|P2|PO|RE|RR|RS|SL|SR|ST|TR|TU|YO"
+    },
+    "TECH_Parameter": {
+      "AS": "速度",
+      "TR": "力量",
+      "DR": "物伤",
+      "MR": "魔伤",
+      "HR": "命中",
+      "DD": "伤害",
+      "AV": "闪躲"
+    },
+    "TECH_ContinuationAttack": {
+      "AS": "速度",
+      "AN": "最低次数",
+      "AM": "最高次数",
+      "DD": "伤害"
+    },
+    "TECH_SpiracleShot": {
+      "AS": "速度",
+      "AN": "最低数",
+      "AM": "最高数",
+      "DD": "伤害",
+      "CO": "反击",
+      "HR": "命中",
+      "CR": "必杀",
+      "AV": "闪躲"
+    },
+    "TECH_GuardBreak": {
+      "AS": "速度",
+      "DD": "伤害"
+    },
+    "TECH_Forcecut": {
+      "AS": "速度",
+      "FR": "魔法值"
+    },
+    "TECH_BodyGuard": {
+      "AS": "速度",
+      "DR": "物防"
+    },
+    "TECH_SpecialGuard": {
+      "AS": "速度",
+      "RS": "物伤",
+      "RE": "魔伤"
+    },
+    "TECH_Mikawashi": {
+      "AS": "速度",
+      "DR": "物防",
+      "AV": "闪躲"
+    },
+    "TECH_MagicGuard": {
+      "AS": "速度",
+      "RS": "物伤",
+      "RE": "魔伤"
+    },
+    "TECH_CrossCounter": {
+      "AS": "速度",
+      "CO": "几率低",
+      "CM": "几率高",
+      "DD": "伤害"
+    },
+    "TECH_Consentration": {
+      "AS": "速度",
+      "D1": "百分比低",
+      "D2": "百分比高"
+    },
+    "TECH_StatusResistance": {
+      "PO": "毒抗",
+      "AC": "行动",
+      "SL": "睡抗",
+      "ST": "石抗",
+      "YO": "醉抗",
+      "CN": "乱抗",
+      "AA": "忘抗"
+    },
+    "TECH_Attack_Magic": {
+      "AR": "倍率（精神）"
+    },
+    "TECH_StatusChange": {
+      "SR": "成功率",
+      "CH": "回合数"
+    },
+    "TECH_Treat_Type": {
+      "AN": "最低数",
+      "AM": "最高数",
+      "AR": "倍率（属性）"
+    },
+    "TECH_Reverse_Type": {
+      "SR": "成功率",
+      "AN": "最低数",
+      "AM": "最高数"
+    },
+    "TECH_Reflection_Physics": {
+      "D1": "行动数低",
+      "D2": "行动数高",
+      "RS": "物伤",
+      "RE": "魔伤"
+    },
+    "TECH_Reflection_Magic": {
+      "D1": "行动数低",
+      "D2": "行动数高",
+      "RS": "物伤",
+      "RE": "魔伤"
+    },
+    "TECH_Absorb_Physics": {
+      "D1": "行动数低",
+      "D2": "行动数高",
+      "RS": "物伤",
+      "RE": "魔伤"
+    },
+    "TECH_Absorb_Magic": {
+      "D1": "行动数低",
+      "D2": "行动数高",
+      "RS": "物伤",
+      "RE": "魔伤"
+    },
+    "TECH_Ineffective_Physics": {
+      "D1": "行动数低",
+      "D2": "行动数高",
+      "CH": "次数"
+    },
+    "TECH_Ineffective_Magic": {
+      "D1": "行动数低",
+      "D2": "行动数高",
+      "CH": "次数"
+    },
+    "TECH_Heal_Magic": {
+      "AR": "倍率（回复）"
+    },
+    "TECH_LpRecovery": {
+      "RR": "倍率（回复）",
+      "CH": "行动数"
+    },
+    "TECH_StatusRecover": {
+      "SR": "成功率"
+    },
+    "TECH_Revive": {
+      "AR": "倍率（生命值）"
+    },
+    "TECH_Seal": {
+      "AR": "倍率（成功率）"
+    },
+    "TECH_Dorain": {
+      "D1": "最低值",
+      "D2": "最高值"
+    },
+    "TECH_Dance": {
+      "P1": "敌方几率",
+      "O1": "敌方目标",
+      "A1": "敌方状态",
+      "P2": "我方几率",
+      "O2": "我方目标",
+      "A2": "我方状态",
+      "N2": "我方效果持续行动数",
+      "TU": "回合数间隔",
+      "N1": "敌方效果持续行动数",
+      "N3": "敌方倍率",
+      "N4": "我方倍率"
+    },
+    "TECH_DefUp": {
+      "SR": "成功率",
+      "D1": "最小提升率",
+      "D2": "最大提升率",
+      "AR": "有效行动数"
+    },
+    "TECH_StatusAttack": {
+      "SR": "成功率",
+      "CH": "持续行动数",
+      "TR": "力量"
+    },
+    "TECH_FirstAttack": {
+      "TR": "力量",
+      "AS": "速度"
+    },
+    "TECH_Death": {
+      "SR": "成功率"
+    },
+    "TECH_EarthQuake": {
+      "D1": "最小伤害值",
+      "D2": "最大伤害值"
+    },
+    "TECH_AxeBomber": {
+      "AS": "速度",
+      "TR": "力量"
+    },
+    "TECH_UltimateAttack": {
+      "SR": "成功率"
+    },
+    "TECH_DefDown": {
+      "SR": "成功率",
+      "D1": "最小下降率",
+      "D2": "最大下降率",
+      "AR": "有效行动数"
+    },
+    "TECH_AtkDown": {
+      "SR": "成功率",
+      "D1": "最小下降率",
+      "D2": "最大下降率",
+      "AR": "有效行动数"
+    },
+    "TECH_AglUp": {
+      "SR": "成功率",
+      "D1": "最小上升率",
+      "D2": "最大上升率",
+      "AR": "有效行动数"
+    },
+    "TECH_AglDown": {
+      "SR": "成功率",
+      "D1": "最小下降率",
+      "D2": "最大下降率",
+      "AR": "有效行动数"
+    },
+    "TECH_DetectEnemy": {
+      "SR": "成功率"
+    },
+    "TECH_DelayAttack": {
+      "CR": "必杀",
+      "DD": "伤害"
+    },
+    "TECH_Wattack": {
+      "SR": "后排伤害",
+      "DD": "前排伤害"
+    },
+    "TECH_FullBodyGuard": {
+      "SR": "成功率",
+      "AS": "速度",
+      "DR": "防御"
+    },
+    "TECH_Copy": {
+      "AN": "最小持续回合数",
+      "AM": "最大持续回合数"
+    },
+    "TECH_Rider": {
+      "CH": "持续步数"
+    },
+    "TECH_MonWind": {
+      "SR": "成功率"
+    },
+    "TECH_Acid": {
+      "SR": "成功率",
+      "AR": "百分率"
+    },
+    "TECH_Barrier": {
+      "SR": "成功率",
+      "AN": "最小回合数",
+      "AM": "最大回合数",
+      "AR": "未知参数"
+    },
+    "TECH_RiderPet": {
+      "DD": "人物能力附加率"
+    },
+    "TECH_AttackAll": {
+      "TR": "力量"
+    },
+    "TECH_RandomShot": {
+      "AN": "最小数量",
+      "AM": "最大数量"
+    },
+    "TECH_GoldAttack": {
+      "DD": "伤害"
+    },
+    "TECH_EquipBreakAttack": {
+      "SR": "成功率"
+    },
+    "TECH_PanicAttack": {
+      "SR": "成功率"
+    },
+    "TECH_Summon": {
+      "AR": "倍率（数量）"
+    },
+    "TECH_EnergyDrain": {
+      "AR": "倍率（经验）"
+    },
+    "TECH_BloodAttack": {
+      "DD": "伤害",
+      "AR": "回血最大率（伤害）",
+      "CH": "回血值"
+    },
+    "TECH_Breed": {
+      "AR": "倍率（经验）"
+    },
+    "TECH_Train": {
+      "AR": "未知参数",
+      "CH": "耗魔减少率"
+    }
+  },
+  "scriptBase": [
+    {
+      "id": "1",
+      "cmd": ">",
+      "target": "",
+      "desc": "大于"
+    },
+    {
+      "id": "2",
+      "cmd": "<",
+      "target": "",
+      "desc": "小于"
+    },
+    {
+      "id": "3",
+      "cmd": "=",
+      "target": "",
+      "desc": "等于（赋值）"
+    },
+    {
+      "id": "4",
+      "cmd": "==",
+      "target": "",
+      "desc": "等于"
+    },
+    {
+      "id": "5",
+      "cmd": ">=",
+      "target": "",
+      "desc": "大于等于"
+    },
+    {
+      "id": "6",
+      "cmd": "<=",
+      "target": "",
+      "desc": "小于等于"
+    },
+    {
+      "id": "7",
+      "cmd": "!=",
+      "target": "",
+      "desc": "不等于"
+    },
+    {
+      "id": "8",
+      "cmd": "&&",
+      "target": "",
+      "desc": "且"
+    },
+    {
+      "id": "9",
+      "cmd": "||",
+      "target": "",
+      "desc": "或"
+    },
+    {
+      "id": "10",
+      "cmd": "addfeversec",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "11",
+      "cmd": "addgold",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "12",
+      "cmd": "addgoldlevel",
+      "target": "",
+      "desc": "按等级收取金币"
+    },
+    {
+      "id": "13",
+      "cmd": "addluck",
+      "target": "",
+      "desc": "增加幸运值"
+    },
+    {
+      "id": "14",
+      "cmd": "AddItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "15",
+      "cmd": "addskIllslot",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "16",
+      "cmd": "addstampcount",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "17",
+      "cmd": "albumItemflg",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "18",
+      "cmd": "block",
+      "target": "",
+      "desc": "脚本块"
+    },
+    {
+      "id": "19",
+      "cmd": "bankItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "20",
+      "cmd": "BBImage",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "21",
+      "cmd": "Changepal",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "22",
+      "cmd": "checkItemcategory",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "23",
+      "cmd": "CheckRealTIme",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "24",
+      "cmd": "checkskIllslot",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "25",
+      "cmd": "checktItle",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "26",
+      "cmd": "else",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "27",
+      "cmd": "encount",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "28",
+      "cmd": "endblock",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "29",
+      "cmd": "endevent",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "30",
+      "cmd": "endIf",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "31",
+      "cmd": "EndWIndow",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "32",
+      "cmd": "EquIpItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "33",
+      "cmd": "fame",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "34",
+      "cmd": "floor",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "35",
+      "cmd": "fp",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "36",
+      "cmd": "gaendwIndow",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "37",
+      "cmd": "gaglobalflag",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "38",
+      "cmd": "gawIndow",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "39",
+      "cmd": "getalbumflgtotal",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "40",
+      "cmd": "gIveItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "41",
+      "cmd": "GIveItemEX",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "42",
+      "cmd": "GIveLeak0Item",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "43",
+      "cmd": "GIveLeak1Item",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "44",
+      "cmd": "gIvepet",
+      "target": "Enemybase",
+      "desc": ""
+    },
+    {
+      "id": "45",
+      "cmd": "gIverecIpe",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "46",
+      "cmd": "gIvestackItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "47",
+      "cmd": "globalFlag0",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "48",
+      "cmd": "globaltImer",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "49",
+      "cmd": "Gold",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "50",
+      "cmd": "gotob",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "51",
+      "cmd": "gotof",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "52",
+      "cmd": "Group",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "53",
+      "cmd": "guIldmember",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "54",
+      "cmd": "HaveItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "55",
+      "cmd": "haveleak0Item",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "56",
+      "cmd": "haveleak1Item",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "57",
+      "cmd": "havetItle",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "58",
+      "cmd": "houseId",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "59",
+      "cmd": "If",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "60",
+      "cmd": "Imagetype",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "61",
+      "cmd": "Item",
+      "target": "Itemset",
+      "desc": ""
+    },
+    {
+      "id": "62",
+      "cmd": "ItemCreateTIme",
+      "target": "Itemset",
+      "desc": ""
+    },
+    {
+      "id": "63",
+      "cmd": "Itemdur",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "64",
+      "cmd": "Itemdurper",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "65",
+      "cmd": "ItemSpace",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "66",
+      "cmd": "job",
+      "target": "jobs",
+      "desc": ""
+    },
+    {
+      "id": "67",
+      "cmd": "jobancestry",
+      "target": "jobsancestry",
+      "desc": ""
+    },
+    {
+      "id": "68",
+      "cmd": "jobrank",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "69",
+      "cmd": "kIlldrugdIsh",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "70",
+      "cmd": "kIllItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "71",
+      "cmd": "kIllItemall",
+      "target": "Itemset",
+      "desc": ""
+    },
+    {
+      "id": "72",
+      "cmd": "kIllleak0Item",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "73",
+      "cmd": "kIllleak1Item",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "74",
+      "cmd": "kIllpet",
+      "target": "enemybase",
+      "desc": ""
+    },
+    {
+      "id": "75",
+      "cmd": "kIllpeth",
+      "target": "enemybase",
+      "desc": ""
+    },
+    {
+      "id": "76",
+      "cmd": "kIllpetl",
+      "target": "enemybase",
+      "desc": ""
+    },
+    {
+      "id": "77",
+      "cmd": "LeaveGroup",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "78",
+      "cmd": "level",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "79",
+      "cmd": "localcount",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "80",
+      "cmd": "LocalCount0",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "81",
+      "cmd": "localflag",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "82",
+      "cmd": "lp",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "83",
+      "cmd": "maxfp",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "84",
+      "cmd": "maxlp",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "85",
+      "cmd": "Message",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "86",
+      "cmd": "metamo",
+      "target": "",
+      "desc": "改变人物形象"
+    },
+    {
+      "id": "87",
+      "cmd": "metamocount",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "88",
+      "cmd": "moveto",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "89",
+      "cmd": "Next",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "90",
+      "cmd": "no",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "91",
+      "cmd": "nowevent",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "92",
+      "cmd": "nowtIme",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "93",
+      "cmd": "OK",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "94",
+      "cmd": "pequIpItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "95",
+      "cmd": "petlevel",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "96",
+      "cmd": "petspace",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "97",
+      "cmd": "phItem",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "98",
+      "cmd": "Play_SE",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "99",
+      "cmd": "playse",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "100",
+      "cmd": "random",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "101",
+      "cmd": "SetactIon",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "102",
+      "cmd": "setcharm",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "103",
+      "cmd": "setdur",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "104",
+      "cmd": "setfeverflg",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "105",
+      "cmd": "sethouse",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "106",
+      "cmd": "sethouselImIt",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "107",
+      "cmd": "setlevel",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "108",
+      "cmd": "SetLogInPoInt",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "109",
+      "cmd": "SetLp",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "110",
+      "cmd": "SetObject",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "111",
+      "cmd": "setparameter",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "112",
+      "cmd": "setvIsItor",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "113",
+      "cmd": "shapenext",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "114",
+      "cmd": "shapeoff",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "115",
+      "cmd": "shapeon",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "116",
+      "cmd": "shIpchardown",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "117",
+      "cmd": "shIpchartake",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "118",
+      "cmd": "shIpgetstoptIme",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "119",
+      "cmd": "skIlllevel",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "120",
+      "cmd": "stackItemspace",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "121",
+      "cmd": "StrCmpChat",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "122",
+      "cmd": "strstrchat",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "123",
+      "cmd": "systemmessage",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "124",
+      "cmd": "tglobalflag",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "125",
+      "cmd": "trueImage",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "126",
+      "cmd": "TrIalFlg",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "127",
+      "cmd": "vIstor",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "128",
+      "cmd": "warp",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "129",
+      "cmd": "Window",
+      "target": "msg",
+      "desc": ""
+    },
+    {
+      "id": "130",
+      "cmd": "Window_NO",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "131",
+      "cmd": "Window_OK",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "132",
+      "cmd": "Window_YES",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "133",
+      "cmd": "Xpos",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "134",
+      "cmd": "Yes",
+      "target": "",
+      "desc": ""
+    },
+    {
+      "id": "135",
+      "cmd": "Ypos",
+      "target": "",
+      "desc": ""
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "flag": "1",
+      "note": "1"
+    },
+    {
+      "id": "2",
+      "flag": "2",
+      "note": "1"
+    },
+    {
+      "id": "3",
+      "flag": "3",
+      "note": "1"
+    },
+    {
+      "id": "4",
+      "flag": "4",
+      "note": "1"
+    },
+    {
+      "id": "5",
+      "flag": "5",
+      "note": "1"
+    },
+    {
+      "id": "6",
+      "flag": "6",
+      "note": "1"
+    },
+    {
+      "id": "7",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "8",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "9",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "10",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "11",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "12",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "13",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "14",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "15",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "16",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "17",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "18",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "19",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "20",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "21",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "22",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "23",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "24",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "25",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "26",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "27",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "28",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "29",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "30",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "31",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "32",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "33",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "34",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "35",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "36",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "37",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "38",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "39",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "40",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "41",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "42",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "43",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "44",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "45",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "46",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "47",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "48",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "49",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "50",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "51",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "52",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "53",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "54",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "55",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "56",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "57",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "58",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "59",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "60",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "61",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "62",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "63",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "64",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "65",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "66",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "67",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "68",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "69",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "70",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "71",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "72",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "73",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "74",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "75",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "76",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "77",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "78",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "79",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "80",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "81",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "82",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "83",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "84",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "85",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "86",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "87",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "88",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "89",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "90",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "91",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "92",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "93",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "94",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "95",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "96",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "97",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "98",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "99",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "100",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "101",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "102",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "103",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "104",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "105",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "106",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "107",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "108",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "109",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "110",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "111",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "112",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "113",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "114",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "115",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "116",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "117",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "118",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "119",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "120",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "121",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "122",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "123",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "124",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "125",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "126",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "127",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "128",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "129",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "130",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "131",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "132",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "133",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "134",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "135",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "136",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "137",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "138",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "139",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "140",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "141",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "142",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "143",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "144",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "145",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "146",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "147",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "148",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "149",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "150",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "151",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "152",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "153",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "154",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "155",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "156",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "157",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "158",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "159",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "160",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "161",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "162",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "163",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "164",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "165",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "166",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "167",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "168",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "169",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "170",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "171",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "172",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "173",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "174",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "175",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "176",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "177",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "178",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "179",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "180",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "181",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "182",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "183",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "184",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "185",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "186",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "187",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "188",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "189",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "190",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "191",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "192",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "193",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "194",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "195",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "196",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "197",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "198",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "199",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "200",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "201",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "202",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "203",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "204",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "205",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "206",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "207",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "208",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "209",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "210",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "211",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "212",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "213",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "214",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "215",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "216",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "217",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "218",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "219",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "220",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "221",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "222",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "223",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "224",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "225",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "226",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "227",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "228",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "229",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "230",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "231",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "232",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "233",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "234",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "235",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "236",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "237",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "238",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "239",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "240",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "241",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "242",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "243",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "244",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "245",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "246",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "247",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "248",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "249",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "250",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "251",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "252",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "253",
+      "flag": "",
+      "note": ""
+    },
+    {
+      "id": "254",
+      "flag": "",
+      "note": "3"
+    },
+    {
+      "id": "255",
+      "flag": "1",
+      "note": ""
+    },
+    {
+      "id": "2",
+      "flag": "",
+      "note": ""
+    }
+  ],
+  "defaultFavorite": "Block\r\n\tWindow \"开始对话\",YES,NO\r\n#选择NO\r\n\t\tWindow_NO\r\n\t\t\t\r\n\t\t\t\r\n#选择YES\r\n\t\tWindow_YES\r\n\t\t\t\r\n\t\t\t\r\n\t\t\tEndWindow \"结束对话\"\r\n"
+}

@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CG Asset Studio — 魔力寶貝 .bin 素材管理站</title>
+  <link rel="stylesheet" href="/studio/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">CG</div>
+        <div>
+          <div class="brand-title">CG Asset Studio</div>
+          <div class="brand-sub" id="summary-sub">正在載入 .bin 索引...</div>
+        </div>
+      </div>
+
+      <div class="embed-status" id="embed-status-sub">正在載入 .bin 索引...</div>
+
+      <nav class="mode-tabs" role="tablist">
+        <button class="tab-btn active" data-mode="graphics" id="tab-graphics">圖片素材 (Graphics)</button>
+        <button class="tab-btn" data-mode="animations" id="tab-animations">動畫素材 (Animations)</button>
+        <button class="tab-btn" data-mode="maps" id="tab-maps">地圖管理 (Maps)</button>
+      </nav>
+
+      <div class="topbar-controls">
+        <label class="pal-picker" title="外部 .cgp 調色盤 (用於 ver=0/1 無內嵌色盤的素材)">
+          <span>調色盤</span>
+          <select id="global-palette"></select>
+          <canvas id="pal-strip" width="128" height="16"></canvas>
+        </label>
+        <button class="btn btn-primary" id="btn-open-import">匯入素材</button>
+        <button class="btn btn-secondary" id="btn-open-journal">
+          異動復原 <span class="badge" id="journal-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Graphics Mode -->
+    <main class="workspace" id="view-graphics">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-title">圖片封包 (Graphic Packs)</div>
+          <div class="pack-list" id="gfx-pack-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">搜尋與篩選</div>
+          <div class="search-row">
+            <input type="text" id="gfx-search" placeholder="Rec ID / t:TileID / 100-200" />
+            <button class="btn btn-sm btn-primary" id="gfx-search-btn">查詢</button>
+          </div>
+          <div class="filter-checks">
+            <label><input type="checkbox" id="gfx-only-tiles" /> 僅顯示有 Tile ID</label>
+            <label><input type="checkbox" id="gfx-non-empty" checked /> 隱藏空白紀錄</label>
+          </div>
+          <div class="field-row">
+            <span>每頁數量</span>
+            <select id="gfx-page-size">
+              <option value="60" selected>60</option>
+              <option value="120">120</option>
+              <option value="240">240</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">跨包 Tile ID 反查</div>
+          <div class="search-row">
+            <input type="number" id="tile-finder-input" placeholder="輸入 Tile ID (如 4100)" />
+            <button class="btn btn-sm btn-secondary" id="tile-finder-btn">查找</button>
+          </div>
+          <div id="tile-finder-results" class="finder-results"></div>
+        </section>
+      </aside>
+
+      <!-- Center Grid -->
+      <section class="center-pane">
+        <div class="toolbar">
+          <div class="toolbar-info" id="gfx-list-info">尚未載入</div>
+          <div class="toolbar-actions">
+            <button class="btn btn-sm btn-secondary" id="gfx-select-page">全選本頁</button>
+            <button class="btn btn-sm btn-secondary" id="gfx-clear-select">取消選取</button>
+            <button class="btn btn-sm btn-primary" id="gfx-add-new">新增圖片到此包</button>
+          </div>
+        </div>
+
+        <div class="batch-bar hidden" id="gfx-batch-bar">
+          <span id="gfx-batch-count">已選 0 項</span>
+          <div class="batch-actions">
+            <label class="inline-check"><input type="checkbox" id="batch-include-raw" /> 附帶 .rd 原始檔</label>
+            <button class="btn btn-sm btn-accent" id="btn-open-renumber">批次修改編號</button>
+            <button class="btn btn-sm btn-primary" id="btn-batch-zip">匯出選取 ZIP (PNG + manifest.json)</button>
+            <button class="btn btn-sm btn-ghost" id="btn-batch-clear">清除</button>
+          </div>
+        </div>
+
+        <div class="asset-grid" id="gfx-grid"></div>
+
+        <div class="pagination" id="gfx-pagination">
+          <button class="btn btn-sm btn-secondary" id="gfx-first">首頁</button>
+          <button class="btn btn-sm btn-secondary" id="gfx-prev">上一頁</button>
+          <span class="page-jump">
+            第 <input type="number" id="gfx-page-input" min="1" value="1" /> / <span id="gfx-total-pages">1</span> 頁
+          </span>
+          <button class="btn btn-sm btn-secondary" id="gfx-next">下一頁</button>
+          <button class="btn btn-sm btn-secondary" id="gfx-last">末頁</button>
+        </div>
+      </section>
+
+      <!-- Right Inspector -->
+      <aside class="inspector" id="gfx-inspector">
+        <div class="inspector-empty" id="gfx-inspector-empty">
+          點選左側圖片以檢視細節、匯出或替換素材
+        </div>
+        <div class="inspector-body hidden" id="gfx-inspector-body">
+          <div class="inspector-head">
+            <div>
+              <div class="insp-title" id="insp-title">Rec #0</div>
+              <div class="insp-sub" id="insp-sub">-</div>
+            </div>
+            <div class="insp-dims" id="insp-dims">0 × 0</div>
+          </div>
+
+          <div class="preview-toolbar">
+            <select id="insp-zoom" title="縮放倍率">
+              <option value="auto" selected>自動</option>
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+              <option value="6">6x</option>
+            </select>
+            <select id="insp-bg" title="預覽背景">
+              <option value="checker" selected>透明格紋</option>
+              <option value="dark">深黑</option>
+              <option value="light">純白</option>
+              <option value="magenta">洋紅</option>
+            </select>
+            <label class="inline-check"><input type="checkbox" id="insp-show-anchor" checked /> 基準點</label>
+            <label class="inline-check"><input type="checkbox" id="insp-show-tile" /> 地磚格</label>
+          </div>
+
+          <div class="preview-stage bg-checker" id="insp-stage">
+            <canvas id="insp-canvas"></canvas>
+          </div>
+
+          <div class="insp-actions">
+            <button class="btn btn-sm btn-primary" id="btn-export-png">匯出 PNG</button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-rd">匯出 .rd</button>
+            <button class="btn btn-sm btn-accent" id="btn-replace-gfx">替換此圖片</button>
+          </div>
+
+          <section class="panel compact">
+            <div class="panel-title">修改圖檔編號</div>
+            <div class="meta-grid">
+              <label>圖檔序號 (Rec ID) <input type="number" id="rename-recId" min="0" /></label>
+              <label>遊戲圖號 (Tile ID) <input type="number" id="rename-tileId" min="0" /></label>
+            </div>
+            <label class="inline-check mt-8">
+              <input type="checkbox" id="rename-gfx-swap" /> 若新 Rec ID 已存在則互換編號
+            </label>
+            <button type="button" class="btn btn-sm btn-primary full-w mt-8" id="btn-rename-gfx">套用新圖檔編號</button>
+          </section>
+
+          <section class="panel compact">
+            <div class="panel-title">素材資訊與中繼資料</div>
+            <div class="kv-grid" id="insp-readonly-kv"></div>
+            <form id="insp-meta-form" class="meta-form">
+              <div class="meta-grid">
+                <label>X Offset <input type="number" id="meta-xoff" /></label>
+                <label>Y Offset <input type="number" id="meta-yoff" /></label>
+                <label>遊戲圖號 (Tile ID) <input type="number" id="meta-tileId" min="0" /></label>
+                <label>Flags <input type="number" id="meta-flags" min="0" /></label>
+                <label>Tile East <input type="number" id="meta-tileEast" min="0" max="255" /></label>
+                <label>Tile South <input type="number" id="meta-tileSouth" min="0" max="255" /></label>
+              </div>
+              <button type="submit" class="btn btn-sm btn-secondary full-w">儲存中繼資料至 .bin</button>
+            </form>
+          </section>
+
+          <section class="panel compact hidden" id="insp-inner-pal-panel">
+            <div class="panel-title">內嵌 256 色調色盤 (ver &amp; 2)</div>
+            <canvas id="insp-inner-pal-canvas" width="256" height="64"></canvas>
+          </section>
+
+          <section class="panel compact server-usage-panel" id="insp-server-usage-panel">
+            <div class="panel-title">伺服端關聯引用 (DaTaTools)</div>
+            <div id="insp-server-usage-body" class="usage-body">
+              <div class="pack-meta">尚無關聯資料</div>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Main Workspace: Animations Mode -->
+    <main class="workspace hidden" id="view-animations">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-title">動畫封包與搜尋</div>
+          <select id="anim-pack-filter" class="full-w">
+            <option value="all">全部動畫封包</option>
+          </select>
+          <div class="search-row mt-8">
+            <input type="text" id="anim-search" placeholder="Anime ID 或 100000-100500" />
+            <button class="btn btn-sm btn-primary" id="anim-search-btn">查詢</button>
+          </div>
+          <div class="toolbar-info mt-8" id="anim-list-info">-</div>
+        </section>
+
+        <section class="panel flex-grow">
+          <div class="anim-list" id="anim-list"></div>
+          <div class="pagination compact-pg">
+            <button class="btn btn-sm btn-secondary" id="anim-prev">上頁</button>
+            <span id="anim-page-label">1 / 1</span>
+            <button class="btn btn-sm btn-secondary" id="anim-next">下頁</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Animation Stage -->
+      <section class="center-pane anim-center">
+        <div class="toolbar">
+          <div class="anim-toolbar-left">
+            <div class="view-switch">
+              <button class="btn btn-sm btn-primary" id="anim-mode-grid">⊞ 格狀預覽</button>
+              <button class="btn btn-sm btn-secondary" id="anim-mode-stage">▶ 動畫播放</button>
+            </div>
+            <div class="anim-playback-bar hidden" id="anim-playback-controls">
+              <button class="btn btn-sm btn-primary" id="anim-play-btn">暫停</button>
+              <button class="btn btn-sm btn-secondary" id="anim-step-prev">上一幀</button>
+              <button class="btn btn-sm btn-secondary" id="anim-step-next">下一幀</button>
+              <label class="inline-ctrl">速度
+                <select id="anim-speed">
+                  <option value="0.25">0.25x</option>
+                  <option value="0.5">0.5x</option>
+                  <option value="1" selected>1x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2x</option>
+                </select>
+              </label>
+              <label class="inline-ctrl">縮放
+                <select id="anim-zoom">
+                  <option value="1">1x</option>
+                  <option value="2" selected>2x</option>
+                  <option value="3">3x</option>
+                  <option value="4">4x</option>
+                  <option value="6">6x</option>
+                </select>
+              </label>
+              <select id="anim-bg">
+                <option value="checker" selected>透明格紋</option>
+                <option value="dark">深黑</option>
+                <option value="light">純白</option>
+                <option value="magenta">洋紅</option>
+              </select>
+              <label class="inline-check"><input type="checkbox" id="anim-show-anchor" checked /> 基準點</label>
+              <label class="inline-check"><input type="checkbox" id="anim-use-coord" checked /> CoordV3</label>
+            </div>
+          </div>
+          <div id="anim-frame-status" class="toolbar-info">滑鼠移至縮圖可預覽動畫，點擊進入播放器</div>
+        </div>
+
+        <!-- Animation Gallery Grid View -->
+        <div class="anim-grid-wrap" id="anim-grid-wrap">
+          <div class="asset-grid anim-grid" id="anim-grid"></div>
+          <div class="pagination" id="anim-grid-pagination">
+            <button class="btn btn-sm btn-secondary" id="anim-grid-prev">上一頁</button>
+            <span id="anim-grid-page-label" class="toolbar-info">1 / 1</span>
+            <button class="btn btn-sm btn-secondary" id="anim-grid-next">下一頁</button>
+          </div>
+        </div>
+
+        <!-- Animation Player Stage View -->
+        <div class="anim-stage-panel hidden" id="anim-stage-panel">
+          <div class="anim-stage-wrap">
+            <div class="anim-stage bg-checker" id="anim-stage">
+              <canvas id="anim-canvas" width="480" height="360"></canvas>
+            </div>
+            <div class="anim-controls-overlay">
+              <div class="compass-box">
+                <div class="mini-label">方向 (Dir)</div>
+                <div class="compass-grid" id="anim-dir-pad"></div>
+              </div>
+              <div class="action-box">
+                <div class="mini-label">動作 (Action)</div>
+                <div class="action-pills" id="anim-action-pills"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-strip" id="anim-timeline"></div>
+        </div>
+      </section>
+
+      <!-- Right Anime Inspector -->
+      <aside class="inspector" id="anim-inspector">
+        <div class="inspector-empty" id="anim-inspector-empty">
+          請從左側選擇一個動畫項目以預覽、匯出或編輯
+        </div>
+        <div class="inspector-body hidden" id="anim-inspector-body">
+          <div class="inspector-head">
+            <div>
+              <div class="insp-title" id="anim-insp-title">Anime #0</div>
+              <div class="insp-sub" id="anim-insp-sub">-</div>
+            </div>
+          </div>
+
+          <div class="insp-actions-col">
+            <button class="btn btn-sm btn-primary" id="btn-export-gif">匯出動態 GIF</button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-sheet">匯出精靈圖 (Sprite Sheet PNG)</button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-anim-zip">匯出完整動畫包 (ZIP)</button>
+            <button class="btn btn-sm btn-secondary" id="btn-export-anim-json">下載 anime.json</button>
+            <button class="btn btn-sm btn-accent" id="btn-import-anim-seq">匯入 PNG 序列建立/覆蓋動畫</button>
+          </div>
+
+          <section class="panel compact server-usage-panel" id="anim-server-usage-panel">
+            <div class="panel-title">伺服端關聯引用 (DaTaTools)</div>
+            <div id="anim-server-usage-body" class="usage-body">
+              <div class="pack-meta">尚無關聯資料</div>
+            </div>
+          </section>
+
+          <section class="panel compact">
+            <div class="panel-title">修改動畫圖檔編號 (Anime ID)</div>
+            <div class="search-row">
+              <input type="number" id="rename-anime-id" min="1" placeholder="新 Anime ID" />
+              <button type="button" class="btn btn-sm btn-primary" id="btn-rename-anime">修改編號</button>
+            </div>
+            <label class="inline-check mt-8">
+              <input type="checkbox" id="rename-anime-swap" /> 若新 Anime ID 已存在則互換編號
+            </label>
+          </section>
+
+          <section class="panel compact">
+            <div class="panel-title">當前動作區塊編輯 (Block Editor)</div>
+            <div class="meta-grid">
+              <label>總時間 (msTotal) <input type="number" id="edit-blk-mstotal" min="20" /></label>
+              <label>共用色盤 (palIdx) <input type="number" id="edit-blk-palidx" min="0" max="65535" /></label>
+            </div>
+            <div class="frame-editor-list" id="anim-frame-editor"></div>
+            <div class="btn-row mt-8">
+              <button class="btn btn-sm btn-secondary" id="btn-add-anim-frame">+ 新增幀</button>
+              <button class="btn btn-sm btn-primary" id="btn-save-anim-block">寫入動畫至 .bin</button>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Main Workspace: Maps Mode -->
+    <main class="workspace hidden" id="view-maps">
+      <!-- Left Sidebar: Map Directory Browser -->
+      <aside class="sidebar map-sidebar">
+        <section class="panel compact">
+          <div class="panel-title">地圖目錄 (LS2MAP)</div>
+          <div class="map-summary-text" id="map-summary-text">正在掃描地圖目錄...</div>
+          <div class="map-format-hint" title="LS2MAP 檔案存放地圖網格 ID（指向 Graphics / Animations / Cutdat 圖庫），而非直接壓縮整張點陣圖。">
+            格式說明：支援經典 44B（2層）與 PUK2/3 擴展 60B（3層+Cutdat）
+          </div>
+        </section>
+
+        <section class="panel compact">
+          <div class="search-row">
+            <input type="text" id="map-search" placeholder="檔名 / MapID / 名稱 / 1000-1200" />
+            <button class="btn btn-sm btn-primary" id="map-search-btn">查詢</button>
+          </div>
+          <div class="meta-grid mt-8">
+            <label>格式篩選
+              <select id="map-kind-filter">
+                <option value="ls2map" selected>全部地圖 (LS2MAP)</option>
+                <option value="classic44">經典 44B (2層)</option>
+                <option value="extended60">擴展 60B (3層)</option>
+                <option value="hasCut">含 Cutdat 切片</option>
+                <option value="corrupted">損毀檔案</option>
+                <option value="aux">輔助文字/其他</option>
+                <option value="all">全部檔案</option>
+              </select>
+            </label>
+            <label>排序方式
+              <select id="map-sort">
+                <option value="id" selected>Map ID</option>
+                <option value="name">檔案名稱</option>
+                <option value="area">地圖面積</option>
+                <option value="size">檔案大小</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-row mt-8">
+            <button class="btn btn-sm btn-primary" id="btn-map-create">新增地圖</button>
+            <button class="btn btn-sm btn-secondary" id="btn-map-import">匯入地圖</button>
+            <button class="btn btn-sm btn-secondary" id="btn-map-journal">復原 <span class="badge" id="map-journal-count">0</span></button>
+          </div>
+        </section>
+
+        <section class="panel compact flex-grow map-list-panel">
+          <div class="map-list-header">
+            <span id="map-list-info" class="pack-meta">0 張地圖</span>
+            <div class="btn-row">
+              <button class="btn btn-xs btn-ghost" id="map-select-page">全選</button>
+              <button class="btn btn-xs btn-ghost" id="map-clear-select">清除</button>
+            </div>
+          </div>
+          <div class="map-batch-bar hidden" id="map-batch-bar">
+            <span id="map-batch-count">已選 0 張</span>
+            <button class="btn btn-xs btn-primary" id="btn-map-batch-zip">匯出 ZIP</button>
+          </div>
+          <div class="map-list" id="map-list"></div>
+          <div class="pagination compact-pag">
+            <button class="btn btn-xs btn-secondary" id="map-prev">◀</button>
+            <span class="page-jump">
+              <input type="number" id="map-page-input" min="1" value="1" /> / <span id="map-total-pages">1</span>
+            </span>
+            <button class="btn btn-xs btn-secondary" id="map-next">▶</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Map Viewport & Editor -->
+      <section class="center-pane map-center">
+        <div class="toolbar map-toolbar-top">
+          <div class="map-active-title">
+            <span id="map-active-name">尚未選擇地圖</span>
+            <span class="dirty-dot hidden" id="map-dirty-badge">● 未儲存</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-sm btn-primary" id="btn-map-save" disabled title="Ctrl+S">儲存修改</button>
+            <button class="btn btn-sm btn-secondary" id="btn-map-export-png" disabled>匯出 PNG</button>
+            <button class="btn btn-sm btn-secondary" id="btn-map-export-raw" disabled>匯出 LS2MAP</button>
+            <button class="btn btn-sm btn-secondary" id="btn-map-export-json" disabled>匯出 JSON</button>
+            <button class="btn btn-sm btn-secondary" id="btn-map-export-dat" disabled>匯出 .dat</button>
+            <button class="btn btn-sm btn-danger" id="btn-map-delete" disabled>刪除</button>
+          </div>
+        </div>
+
+        <div class="toolbar map-toolbar-tools">
+          <div class="tool-group" id="map-tool-group">
+            <button class="btn btn-xs btn-primary" data-tool="pan" title="檢視/平移 (V)">檢視 (V)</button>
+            <button class="btn btn-xs btn-secondary" data-tool="brush" title="畫筆 (B)">畫筆 (B)</button>
+            <button class="btn btn-xs btn-secondary" data-tool="rect" title="矩形填充 (R)">矩形 (R)</button>
+            <button class="btn btn-xs btn-secondary" data-tool="fill" title="油漆桶 (F)">填充 (F)</button>
+            <button class="btn btn-xs btn-secondary" data-tool="eyedrop" title="吸管取樣 (I)">吸管 (I)</button>
+            <button class="btn btn-xs btn-secondary" data-tool="eraser" title="橡皮擦設為 0 (E)">橡皮 (E)</button>
+          </div>
+
+          <div class="tool-group">
+            <button class="btn btn-xs btn-secondary" id="btn-map-undo" disabled title="復原繪圖 (Ctrl+Z)">↶</button>
+            <button class="btn btn-xs btn-secondary" id="btn-map-redo" disabled title="重做繪圖 (Ctrl+Y)">↷</button>
+            <label class="inline-ctrl">編輯圖層
+              <select id="map-edit-layer">
+                <option value="ground">地板 (Ground)</option>
+                <option value="object">物件 (Object)</option>
+                <option value="flags">旗標 (Flags)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="tool-group view-checks">
+            <label class="inline-check"><input type="checkbox" id="map-show-ground" checked /> 地板</label>
+            <label class="inline-check"><input type="checkbox" id="map-show-object" checked /> 物件</label>
+            <label class="inline-check"><input type="checkbox" id="map-show-collision" /> 碰撞</label>
+            <label class="inline-check"><input type="checkbox" id="map-show-warp" checked /> 傳送點</label>
+            <label class="inline-check"><input type="checkbox" id="map-show-markers" /> 標記</label>
+            <label class="inline-check"><input type="checkbox" id="map-show-grid" /> 網格</label>
+            <label class="inline-check"><input type="checkbox" id="map-play-anim" checked /> 動畫</label>
+          </div>
+
+          <div class="tool-group">
+            <button class="btn btn-xs btn-secondary" id="btn-map-zoom-out">−</button>
+            <span id="map-zoom-label" class="zoom-label">100%</span>
+            <button class="btn btn-xs btn-secondary" id="btn-map-zoom-in">＋</button>
+            <button class="btn btn-xs btn-secondary" id="btn-map-fit">置中</button>
+          </div>
+        </div>
+
+        <div class="map-canvas-wrap" id="map-canvas-wrap">
+          <canvas id="map-canvas"></canvas>
+          <div class="map-minimap-box hidden" id="map-minimap-box" title="點擊或拖曳小地圖以移動視角">
+            <canvas id="map-minimap" width="176" height="132"></canvas>
+          </div>
+          <div class="map-empty-hint" id="map-empty-hint">
+            <div class="empty-card">
+              <h3>魔力寶貝 LS2MAP 地圖檢視 / 編輯器</h3>
+              <p>請從左側選擇一張地圖（如 <code>01000_city</code> 法蘭城、<code>01011_buki1</code>、或 <code>56563</code> Cutdat 地圖），即可即時還原斜45°等距畫面與動畫。</p>
+              <p class="pack-meta">提示：在任何編輯工具下按住 <b>空白鍵 + 拖曳</b> 或 <b>滑鼠中鍵</b> 可快速平移畫面，滾輪縮放。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-status-bar" id="map-status-bar">
+          <span>座標: (-, -)</span>
+          <span>地板: -</span>
+          <span>物件: -</span>
+          <span>旗標: -</span>
+          <span>縮放: 100%</span>
+        </div>
+      </section>
+
+      <!-- Right Map Inspector -->
+      <aside class="inspector map-inspector">
+        <div class="inspector-empty" id="map-inspector-empty">
+          選擇地圖後可在此檢視與修改格子資料、地圖標頭、尺寸與使用素材
+        </div>
+        <div class="inspector-body hidden" id="map-inspector-body">
+          <div class="subtabs" id="map-insp-tabs">
+            <button class="subtab-btn active" data-map-tab="cell">格子與畫筆</button>
+            <button class="subtab-btn" data-map-tab="info">地圖資訊</button>
+            <button class="subtab-btn" data-map-tab="used">使用素材</button>
+          </div>
+
+          <!-- Sub-tab A: Cell & Brush -->
+          <div id="map-pane-cell" class="map-insp-pane">
+            <section class="panel compact">
+              <div class="panel-title">選取格子 <span id="map-cell-coord">(-, -)</span></div>
+              <div class="cell-edit-block">
+                <div class="cell-row">
+                  <canvas id="cell-g-preview" class="mini-tile-cv" width="48" height="48"></canvas>
+                  <div class="cell-fields">
+                    <label>地板 Raw ID <input type="number" id="cell-g-val" min="0" max="65535" /></label>
+                    <div class="pack-meta" id="cell-g-info">-</div>
+                  </div>
+                  <button class="btn btn-xs btn-secondary" id="btn-cell-g-jump" title="跳轉至圖片素材">圖庫</button>
+                </div>
+
+                <div class="cell-row mt-8">
+                  <canvas id="cell-o-preview" class="mini-tile-cv" width="48" height="48"></canvas>
+                  <div class="cell-fields">
+                    <label>物件 Raw ID <input type="number" id="cell-o-val" min="0" max="65535" /></label>
+                    <div class="pack-meta" id="cell-o-info">-</div>
+                  </div>
+                  <button class="btn btn-xs btn-secondary" id="btn-cell-o-jump" title="跳轉至圖片/動畫素材">圖庫</button>
+                </div>
+
+                <div id="cell-flags-wrap" class="mt-8">
+                  <div class="meta-grid">
+                    <label>Flags (Hex/Dec) <input type="number" id="cell-f-val" min="0" max="65535" /></label>
+                    <label>低位標記
+                      <select id="cell-f-warp">
+                        <option value="0">0: 無</option>
+                        <option value="2">2: 事件/NPC</option>
+                        <option value="3">3: 傳送點 (藍)</option>
+                        <option value="6">6: 傳送點 (綠)</option>
+                        <option value="7">7: 傳送點 (綠)</option>
+                        <option value="8">8: 傳送點 (綠)</option>
+                        <option value="9">9: 傳送點 (黃)</option>
+                        <option value="10">10: 傳送點 (黃)</option>
+                        <option value="11">11: 傳送點 (紅)</option>
+                        <option value="13">13: 傳送點 (黃)</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label class="inline-check mt-8"><input type="checkbox" id="cell-f-blocked" /> 0x0100 不可通行 (Blocked)</label>
+                </div>
+
+                <button class="btn btn-sm btn-primary full-w mt-8" id="btn-cell-apply">套用至此格</button>
+              </div>
+            </section>
+
+            <section class="panel compact mt-8">
+              <div class="panel-title">畫筆與圖塊選擇器 (Brush)</div>
+              <div class="cell-row">
+                <canvas id="brush-preview" class="mini-tile-cv" width="56" height="56"></canvas>
+                <div class="cell-fields">
+                  <label>畫筆數值 <input type="number" id="map-brush-val" min="0" max="65535" value="0" /></label>
+                  <div class="pack-meta" id="brush-info">0 (空白)</div>
+                </div>
+              </div>
+              <div class="btn-row mt-8">
+                <button class="btn btn-xs btn-secondary brush-preset" data-layer="ground" data-val="0">0 空白</button>
+                <button class="btn btn-xs btn-secondary brush-preset" data-layer="object" data-val="2">2 隱形牆</button>
+                <button class="btn btn-xs btn-secondary brush-preset" data-layer="flags" data-val="256">0x0100 封鎖</button>
+                <button class="btn btn-xs btn-secondary brush-preset" data-layer="flags" data-val="3">3 傳送點</button>
+              </div>
+
+              <div class="search-row mt-8">
+                <input type="text" id="brush-search-input" placeholder="輸入 Tile ID / Cut 編號查詢..." />
+                <button class="btn btn-xs btn-primary" id="brush-search-btn">查圖塊</button>
+              </div>
+              <div class="brush-picker-grid mt-8" id="brush-picker-grid"></div>
+            </section>
+          </div>
+
+          <!-- Sub-tab B: Map Info & Resize -->
+          <div id="map-pane-info" class="map-insp-pane hidden">
+            <section class="panel compact server-usage-panel" id="map-server-usage-panel">
+              <div class="panel-title">伺服端關聯引用 (DaTaTools)</div>
+              <div id="map-server-usage-body" class="usage-body">
+                <div class="pack-meta">尚無關聯資料</div>
+              </div>
+            </section>
+
+            <section class="panel compact mt-8">
+              <div class="panel-title">地圖標頭編輯 (Header)</div>
+              <div class="meta-grid">
+                <label>地圖 ID (mapId) <input type="number" id="edit-map-id" min="0" max="4294967295" /></label>
+                <label>格式 (Kind)
+                  <select id="edit-map-kind">
+                    <option value="classic44">經典 44B (2層)</option>
+                    <option value="extended60">擴展 60B (3層)</option>
+                  </select>
+                </label>
+                <label class="span-2">地圖名稱 (限 32 bytes) <input type="text" id="edit-map-name" /></label>
+                <label>文字編碼
+                  <select id="edit-map-encoding">
+                    <option value="auto">自動偵測</option>
+                    <option value="big5">Big5 (繁體)</option>
+                    <option value="gbk">GBK (簡體)</option>
+                  </select>
+                </label>
+                <label>色盤後綴 (|N)
+                  <select id="edit-map-palhint">
+                    <option value="">無 (自動)</option>
+                    <option value="0">|0 (palet_00)</option>
+                    <option value="1">|1 (palet_01)</option>
+                    <option value="2">|2 (palet_02)</option>
+                    <option value="3">|3 (palet_03)</option>
+                    <option value="4">|4 (palet_04)</option>
+                    <option value="5">|5 (palet_05)</option>
+                    <option value="6">|6 (palet_06)</option>
+                    <option value="7">|7 (palet_07)</option>
+                    <option value="8">|8 (palet_08)</option>
+                    <option value="9">|9 (palet_09)</option>
+                    <option value="10">|10 (palet_10)</option>
+                    <option value="11">|11 (palet_11)</option>
+                    <option value="12">|12 (palet_12)</option>
+                    <option value="13">|13 (palet_13)</option>
+                    <option value="14">|14 (palet_14)</option>
+                    <option value="15">|15 (palet_15)</option>
+                  </select>
+                </label>
+                <label>背景圖 ID (bgGid) <input type="number" id="edit-map-bggid" min="0" /></label>
+                <label>參數 56 (param56) <input type="number" id="edit-map-param56" min="0" max="65535" /></label>
+              </div>
+              <button class="btn btn-sm btn-primary full-w mt-8" id="btn-apply-map-header">套用標頭與格式變更</button>
+            </section>
+
+            <section class="panel compact mt-8">
+              <div class="panel-title">調整地圖尺寸 (Resize)</div>
+              <div class="meta-grid">
+                <label>新寬度 W <input type="number" id="resize-map-w" min="1" max="2048" /></label>
+                <label>新高度 H <input type="number" id="resize-map-h" min="1" max="2048" /></label>
+                <label>偏移 X <input type="number" id="resize-map-ox" value="0" /></label>
+                <label>偏移 Y <input type="number" id="resize-map-oy" value="0" /></label>
+                <label>空白填充地板 <input type="number" id="resize-fill-g" value="0" min="0" max="65535" /></label>
+                <label>空白填充物件 <input type="number" id="resize-fill-o" value="0" min="0" max="65535" /></label>
+              </div>
+              <button class="btn btn-sm btn-accent full-w mt-8" id="btn-apply-map-resize">套用尺寸調整 (可復原)</button>
+            </section>
+
+            <section class="panel compact mt-8">
+              <div class="panel-title">檔案統計與標頭 HEX</div>
+              <div id="map-tech-stats" class="meta-kv"></div>
+              <div id="map-header-hex" class="hex-box mt-8"></div>
+            </section>
+          </div>
+
+          <!-- Sub-tab C: Used Assets -->
+          <div id="map-pane-used" class="map-insp-pane hidden">
+            <section class="panel compact flex-grow">
+              <div class="subtabs" id="map-used-filter">
+                <button class="subtab-btn active" data-used="ground">地板</button>
+                <button class="subtab-btn" data-used="object">物件</button>
+                <button class="subtab-btn" data-used="cut">Cut/動畫</button>
+              </div>
+              <div class="used-assets-list mt-8" id="map-used-list"></div>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Unified Import Modal -->
+  <div class="modal-backdrop hidden" id="import-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">匯入素材至 .bin 封包</div>
+        <button class="btn btn-sm btn-ghost" id="btn-close-import">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-imp-tab="single">單張圖片匯入</button>
+        <button class="tab-btn" data-imp-tab="batch">批次圖片匯入</button>
+        <button class="tab-btn" data-imp-tab="anime">動畫序列 / JSON 匯入</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: Single Graphic Import -->
+        <div class="imp-pane" id="imp-pane-single">
+          <div class="imp-grid">
+            <div class="imp-col">
+              <div class="dropzone" id="single-dropzone">
+                <div>拖曳圖片到這裡，或點擊選擇檔案</div>
+                <div class="hint">支援 PNG / WebP / JPG / BMP 或原始 .rd 檔</div>
+                <input type="file" id="single-file-input" accept="image/*,.rd" hidden />
+              </div>
+
+              <div class="meta-grid mt-12">
+                <label>目標封包
+                  <select id="imp-single-pack"></select>
+                </label>
+                <label>寫入模式
+                  <select id="imp-single-mode">
+                    <option value="replace">覆蓋現有 Rec ID</option>
+                    <option value="append">新增至封包尾端</option>
+                  </select>
+                </label>
+                <label>目標 Rec ID
+                  <input type="number" id="imp-single-recid" min="0" />
+                </label>
+                <label>編碼色盤模式
+                  <select id="imp-single-palmode">
+                    <option value="inner" selected>內嵌 255 色調色盤 (ver=3, 推薦)</option>
+                    <option value="external">使用當前外部 .cgp 色盤 (ver=1)</option>
+                  </select>
+                </label>
+                <label>去背透明門檻 (Alpha)
+                  <input type="range" id="imp-single-alpha" min="1" max="254" value="128" />
+                </label>
+                <div class="check-stack">
+                  <label><input type="checkbox" id="imp-single-rle" checked /> 啟用 RLE 壓縮</label>
+                  <label><input type="checkbox" id="imp-single-dither" /> Floyd-Steinberg 抖動</label>
+                </div>
+              </div>
+
+              <div class="panel-title mt-12">圖片屬性 (GraphicInfo)</div>
+              <div class="meta-grid">
+                <label>X Offset <input type="number" id="imp-single-xoff" value="0" /></label>
+                <label>Y Offset <input type="number" id="imp-single-yoff" value="0" /></label>
+                <label>Tile ID <input type="number" id="imp-single-tileid" value="0" min="0" /></label>
+                <label>Flags <input type="number" id="imp-single-flags" value="0" min="0" /></label>
+                <label>Tile East <input type="number" id="imp-single-te" value="1" min="0" max="255" /></label>
+                <label>Tile South <input type="number" id="imp-single-ts" value="1" min="0" max="255" /></label>
+              </div>
+              <div class="btn-row mt-8">
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-anchor-bottom">基準點: 底部置中</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-anchor-center">基準點: 圖片中心</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-anchor-zero">歸零</button>
+              </div>
+            </div>
+
+            <div class="imp-col">
+              <div class="panel-title">轉換前後即時對比</div>
+              <div class="compare-boxes">
+                <div class="compare-box">
+                  <div class="mini-label">原始圖片</div>
+                  <div class="compare-stage bg-checker"><canvas id="imp-orig-canvas"></canvas></div>
+                </div>
+                <div class="compare-box">
+                  <div class="mini-label">CrossGate 8-bit 實機預覽</div>
+                  <div class="compare-stage bg-checker"><canvas id="imp-rd-canvas"></canvas></div>
+                </div>
+              </div>
+              <div class="kv-grid mt-12" id="imp-single-stats"></div>
+              <div class="modal-footer-inline mt-12">
+                <button class="btn btn-primary full-w" id="btn-commit-single" disabled>確認編碼並寫入 .bin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Batch Graphic Import -->
+        <div class="imp-pane hidden" id="imp-pane-batch">
+          <div class="meta-grid">
+            <label>目標封包 <select id="imp-batch-pack"></select></label>
+            <label>寫入模式
+              <select id="imp-batch-mode">
+                <option value="replace">依檔名對應 Rec ID 覆蓋</option>
+                <option value="append">全部新增至封包尾端</option>
+              </select>
+            </label>
+            <label>色盤模式
+              <select id="imp-batch-palmode">
+                <option value="inner" selected>內嵌 255 色調色盤 (ver=3)</option>
+                <option value="external">外部 .cgp 調色盤 (ver=1)</option>
+              </select>
+            </label>
+            <div class="check-stack">
+              <label><input type="checkbox" id="imp-batch-dither" /> 啟用抖動</label>
+              <label><input type="checkbox" id="imp-batch-rle" checked /> RLE 壓縮</label>
+            </div>
+          </div>
+          <div class="btn-row mt-12">
+            <label class="btn btn-secondary btn-sm">選擇多張 PNG 圖片
+              <input type="file" id="batch-files-input" accept="image/*" multiple hidden />
+            </label>
+            <label class="btn btn-secondary btn-sm">選配 manifest.json
+              <input type="file" id="batch-manifest-input" accept=".json,application/json" hidden />
+            </label>
+            <span id="batch-file-summary" class="toolbar-info">尚未選擇檔案</span>
+          </div>
+          <div class="batch-preview-table" id="batch-preview-list"></div>
+          <div class="progress-wrap hidden" id="batch-progress-wrap">
+            <div class="progress-bar" id="batch-progress-bar"></div>
+          </div>
+          <button class="btn btn-primary full-w mt-12" id="btn-commit-batch" disabled>開始批次匯入</button>
+        </div>
+
+        <!-- Tab 3: Animation Import -->
+        <div class="imp-pane hidden" id="imp-pane-anime">
+          <div class="btn-row mb-12">
+            <button class="btn btn-sm btn-primary" id="btn-anim-sub-seq">PNG 序列圖匯入動畫</button>
+            <button class="btn btn-sm btn-secondary" id="btn-anim-sub-json">anime.json 匯入</button>
+          </div>
+
+          <div id="anim-imp-seq-pane">
+            <div class="imp-grid">
+              <div class="imp-col">
+                <div class="btn-row">
+                  <label class="btn btn-secondary btn-sm">選擇 PNG 影格 (依檔名排序)
+                    <input type="file" id="imp-anim-files" accept="image/*" multiple hidden />
+                  </label>
+                  <span id="imp-anim-file-count" class="toolbar-info">0 張影格</span>
+                </div>
+                <div class="meta-grid mt-12">
+                  <label>目標封包 <select id="imp-anim-pack"></select></label>
+                  <label>寫入模式
+                    <select id="imp-anim-mode">
+                      <option value="append">新增動畫</option>
+                      <option value="replace">覆蓋指定 Anime ID</option>
+                    </select>
+                  </label>
+                  <label>Anime ID (0=自動) <input type="number" id="imp-anim-id" value="0" min="0" /></label>
+                  <label>方向 (Dir 0..7) <input type="number" id="imp-anim-dir" value="0" min="0" max="7" /></label>
+                  <label>動作 (Action) <input type="number" id="imp-anim-action" value="0" min="0" max="63" /></label>
+                  <label>總時間 (msTotal) <input type="number" id="imp-anim-mstotal" value="600" min="20" /></label>
+                  <label>Header 格式 (unk)
+                    <select id="imp-anim-unk">
+                      <option value="1" selected>unk=1 (V3/PUK2/PUK3/Joy 20B)</option>
+                      <option value="0">unk=0 (Base/EX 12B)</option>
+                    </select>
+                  </label>
+                  <label>錨點預設
+                    <select id="imp-anim-anchor">
+                      <option value="bottom" selected>底部置中</option>
+                      <option value="center">圖片中心</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="imp-col">
+                <div class="panel-title">動畫序列預覽</div>
+                <div class="compare-stage bg-checker tall">
+                  <canvas id="imp-anim-preview-canvas" width="280" height="220"></canvas>
+                </div>
+                <button class="btn btn-primary full-w mt-12" id="btn-commit-anim-seq" disabled>寫入精靈圖與動畫至 .bin</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="anim-imp-json-pane" class="hidden">
+            <div class="meta-grid">
+              <label>目標封包 <select id="imp-anim-json-pack"></select></label>
+              <label>寫入模式
+                <select id="imp-anim-json-mode">
+                  <option value="replace">覆蓋指定 Anime ID</option>
+                  <option value="append">新增動畫</option>
+                </select>
+              </label>
+              <label>目標 Anime ID <input type="number" id="imp-anim-json-id" value="0" min="0" /></label>
+              <label class="btn btn-secondary btn-sm self-end">載入 anime.json 檔案
+                <input type="file" id="imp-anim-json-file" accept=".json,application/json" hidden />
+              </label>
+            </div>
+            <textarea id="imp-anim-json-text" class="json-textarea mt-12" placeholder='貼上或載入 anime.json 內容，需包含 "blocks" 陣列...'></textarea>
+            <button class="btn btn-primary full-w mt-12" id="btn-commit-anim-json">寫入 anime.json 至 .bin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journal & Undo Drawer -->
+  <div class="drawer-backdrop hidden" id="journal-drawer">
+    <div class="drawer">
+      <div class="modal-header">
+        <div class="modal-title">異動紀錄與安全復原 (Backup Journal)</div>
+        <button class="btn btn-sm btn-ghost" id="btn-close-journal">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="notice-box">
+          所有寫入皆採用安全尾端附加模式，並於首次修改時自動備份 *Info*.bin 至 <code>cg-asset-studio/backups/</code>。
+        </div>
+        <button class="btn btn-accent full-w mt-12" id="btn-undo-last">復原最後一筆變更 (Undo Last)</button>
+        <div class="journal-list mt-12" id="journal-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Import Modal -->
+  <div class="modal-backdrop hidden" id="map-import-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">匯入地圖 (LS2MAP / JSON / 客戶端 .dat)</div>
+        <button class="btn btn-sm btn-ghost" id="btn-close-map-import">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="imp-grid">
+          <div>
+            <div class="dropzone" id="map-import-drop">
+              <div>拖曳或選擇地圖檔案</div>
+              <div class="hint">支援：伺服器 LS2MAP 無副檔名檔、.json (cg-ls2map-json-v1)、客戶端 .dat (MAP)</div>
+              <input type="file" id="map-import-file" hidden />
+            </div>
+            <div class="meta-grid mt-12">
+              <label class="span-2">目標儲存檔名 <input type="text" id="map-imp-filename" placeholder="例如 01000_city 或 99001_custom" /></label>
+              <label>來源格式
+                <select id="map-imp-source-type">
+                  <option value="ls2map">伺服器 LS2MAP</option>
+                  <option value="json">JSON 地圖</option>
+                  <option value="client-dat">客戶端 .dat (MAP)</option>
+                </select>
+              </label>
+              <label>文字編碼
+                <select id="map-imp-encoding">
+                  <option value="auto">自動偵測</option>
+                  <option value="big5">Big5</option>
+                  <option value="gbk">GBK</option>
+                </select>
+              </label>
+              <label>覆寫 Map ID (選填) <input type="number" id="map-imp-id" min="0" /></label>
+              <label>覆寫名稱 (選填) <input type="text" id="map-imp-name" /></label>
+            </div>
+            <label class="inline-check mt-12"><input type="checkbox" id="map-imp-overwrite" checked /> 允許覆寫同名檔案（會自動建立還原快照）</label>
+          </div>
+          <div>
+            <div class="panel">
+              <div class="panel-title">解析預覽</div>
+              <div id="map-imp-preview" class="meta-kv">尚未選擇檔案</div>
+            </div>
+            <button class="btn btn-primary full-w mt-12" id="btn-commit-map-import" disabled>寫入地圖至目錄</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Create Modal -->
+  <div class="modal-backdrop hidden" id="map-create-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">新增空白地圖</div>
+        <button class="btn btn-sm btn-ghost" id="btn-close-map-create">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="meta-grid">
+          <label class="span-2">檔案名稱 <input type="text" id="map-new-filename" placeholder="例如 99001_testmap" /></label>
+          <label>格式
+            <select id="map-new-kind">
+              <option value="classic44" selected>經典 44B (2層)</option>
+              <option value="extended60">擴展 60B (3層)</option>
+            </select>
+          </label>
+          <label>地圖 ID <input type="number" id="map-new-id" value="59001" min="0" /></label>
+          <label class="span-2">地圖名稱 <input type="text" id="map-new-name" value="自訂地圖|0" /></label>
+          <label>寬度 W <input type="number" id="map-new-w" value="40" min="1" max="2048" /></label>
+          <label>高度 H <input type="number" id="map-new-h" value="40" min="1" max="2048" /></label>
+          <label>預設地板 Tile ID <input type="number" id="map-new-fillg" value="100" min="0" max="65535" /></label>
+          <label>文字編碼
+            <select id="map-new-enc">
+              <option value="big5" selected>Big5</option>
+              <option value="gbk">GBK</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-primary full-w mt-12" id="btn-commit-map-create">建立並開啟地圖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map PNG Export Modal -->
+  <div class="modal-backdrop hidden" id="map-png-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">匯出地圖 PNG</div>
+        <button class="btn btn-sm btn-ghost" id="btn-close-map-png">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="meta-grid">
+          <label class="span-2">匯出範圍
+            <select id="map-png-scope">
+              <option value="viewport">目前視窗畫面 (Viewport)</option>
+              <option value="full" selected>完整地圖 (自動裁切有效邊界)</option>
+            </select>
+          </label>
+          <label>輸出縮放倍率
+            <select id="map-png-scale">
+              <option value="1" selected>1x (原始解析度，自動限制最大 8192px)</option>
+              <option value="0.5">0.5x (半尺寸)</option>
+              <option value="0.25">0.25x (全圖縮覽)</option>
+            </select>
+          </label>
+          <label>背景處理
+            <select id="map-png-bg">
+              <option value="void" selected>使用調色盤底色</option>
+              <option value="transparent">透明背景</option>
+            </select>
+          </label>
+        </div>
+        <div class="notice-box mt-12">
+          將依據目前勾選的「顯示圖層（地板/物件/碰撞/傳送點/網格）」渲染並下載 PNG 檔案。
+        </div>
+        <button class="btn btn-primary full-w mt-12" id="btn-commit-map-png">開始渲染並下載 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Journal & Undo Drawer -->
+  <div class="drawer-backdrop hidden" id="map-journal-drawer">
+    <div class="drawer">
+      <div class="modal-header">
+        <div class="modal-title">地圖異動紀錄與還原</div>
+        <button class="btn btn-sm btn-ghost" id="btn-close-map-journal">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="notice-box">
+          每次修改、匯入或刪除地圖前都會保存快照至 <code>cg-asset-studio/backups/maps/</code>，支援逐筆安全復原。
+        </div>
+        <button class="btn btn-accent full-w mt-12" id="btn-map-undo-last">復原最後一筆地圖異動 (Undo Last)</button>
+        <div class="journal-list mt-12" id="map-journal-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Batch Renumber Graphics Modal -->
+  <div class="modal-backdrop hidden" id="renumber-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">批次修改圖檔編號</div>
+        <button class="btn btn-sm btn-ghost" id="btn-close-renumber">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="toolbar-info mb-12" id="renumber-summary">已選取 0 張圖片</div>
+        <div class="meta-grid">
+          <label>修改欄位
+            <select id="renumber-field">
+              <option value="tileId" selected>遊戲圖號 (Tile ID)</option>
+              <option value="recId">圖檔序號 (Rec ID)</option>
+            </select>
+          </label>
+          <label>起始編號
+            <input type="number" id="renumber-start" min="0" value="100000" />
+          </label>
+          <label>遞增量 (Step)
+            <input type="number" id="renumber-step" min="1" value="1" />
+          </label>
+        </div>
+        <div class="panel-title mt-12">編號變更預覽</div>
+        <div class="batch-preview-table" id="renumber-preview"></div>
+        <button type="button" class="btn btn-primary full-w mt-12" id="btn-commit-renumber">確認寫入新編號至 .bin</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/studio/app.js"></script>
+</body>
+</html>
